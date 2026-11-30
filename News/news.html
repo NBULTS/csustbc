@@ -393,33 +393,33 @@
         <img src="" alt="协会活动照片">
     </div>
 
+    <!-- YAML 解析器：读取 data/news.yml（零依赖）；必须在主脚本之前加载 -->
+    <script src="news-yaml.js"></script>
+
     <script>
         // ============================================================
-        // 协会动态数据来源：data/news.json
+        // 协会动态数据来源：data/news.yml（YAML 格式）
         //
         // 【以后新增/修改动态的正确做法】
-        //   不要再改动本页面的 HTML！只需编辑 News/data/news.json 即可：
-        //   在 items 数组里追加一个对象，页面每次加载会自动读取并渲染。
-        //   数据文件与页面分离后，既不会因为改页面文案写错引号/括号导致
-        //   整页白屏，也让部署只聚焦在数据文件本身。
+        //   不要再改动本页面的 HTML！只需编辑 News/data/news.yml 即可：
+        //   在 items 列表下追加一个条目，页面每次加载会自动读取并渲染。
+        //   改成 YAML 就是为了避开 JSON 的逗号地狱：不需要逗号、不需要转义，
+        //   只要保证缩进一致、用“英文冒号 + 空格”即可（中文冒号也能兜底识别）。
         //
-        // news.json 结构（字段详细说明见 data/news.schema.md）：
-        //   {
-        //     "updated": "2026-11-26",              // 可选：数据更新时间
-        //     "items": [                            // 新闻条目数组（顺序随意，页面按 date 倒序）
-        //       {
-        //         "date":  "2026-11-26",            // 必填：YYYY-MM-DD
-        //         "title": "标题",                  // 必填
-        //         "desc":  "简介正文",              // 必填
-        //         "note":  "红字提示",              // 可选：红色高亮提示
-        //         "action": { "text": "按钮文字", "href": "status.html" },  // 可选：卡片内跳转按钮
-        //         "photos": ["photos/01.jpg"]       // 可选：图片路径（相对 News/ 目录），带图卡片默认收起
-        //       }
-        //     ]
-        //   }
+        // news.yml 结构（字段详细说明见 data/新闻添加的说明.md）：
+        //   updated: "2026-12-01"                  # 可选：数据更新时间
+        //   items:                                 # 新闻条目列表（顺序随意，页面按 date 倒序）
+        //     - date: "2026-11-30"                 # 必填：YYYY-MM-DD
+        //       title: "标题"                      # 必填
+        //       desc: "简介正文"                   # 必填
+        //       note: "红字提示"                   # 可选：红色高亮提示
+        //       action:                            # 可选：卡片内跳转按钮（下面两行缩进四格）
+        //         text: "按钮文字"
+        //         href: "status.html"
+        //       photos: ["photos/01.jpg"]          # 可选：图片路径（相对 News/ 目录），带图卡片默认收起
         // ============================================================
-        var DATA_URL = 'data/news.json';
-        var NEWS = [];    // 由 fetch 填充；保留此名称以复用下方渲染逻辑
+        var DATA_URL = 'data/news.yml';
+        var NEWS = [];    // 由 parseNewsYaml 填充；保留此名称以复用下方渲染逻辑
 
         // 大图遮罩
         var photoMask = document.getElementById('photo-mask');
@@ -502,16 +502,16 @@
             });
         }
 
-        // 加载 data/news.json 并渲染；失败时在卡片区给出可见提示
+        // 加载 data/news.yml 并渲染；失败时在卡片区给出可见提示
         (function loadNews() {
             var listEl = document.getElementById('news-list');
             fetch(DATA_URL, { cache: 'no-store' })
                 .then(function (r) {
                     if (!r.ok) throw new Error('HTTP ' + r.status);
-                    return r.json();
+                    return r.text();          // YAML 是纯文本，先取文本再解析
                 })
-                .then(function (data) {
-                    NEWS = (data && Array.isArray(data.items)) ? data.items : [];
+                .then(function (text) {
+                    NEWS = window.parseNewsYaml ? window.parseNewsYaml(text) : [];
                     if (!NEWS.length) {
                         listEl.innerHTML =
                             '<div class="news-empty">暂无最新动态，敬请期待……</div>';
@@ -522,7 +522,7 @@
                 .catch(function (err) {
                     listEl.innerHTML =
                         '<div class="news-empty">动态加载失败，请刷新页面重试。</div>';
-                    if (window.console) console.error('加载 news.json 失败：', err);
+                    if (window.console) console.error('加载 news.yml 失败：', err);
                 });
         })();
     </script>

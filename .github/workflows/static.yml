@@ -30,8 +30,8 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      # 部署前校验新闻数据文件，格式错误则中断部署（坏数据不上线）。
-      # runner 自带 Node，无需额外安装依赖。
+      # 部署前校验新闻数据文件（News/data/news.yml，YAML 格式），
+      # 格式错误则中断部署（坏数据不上线）。runner 自带 Node，无需额外安装依赖。
       - name: Validate news data
         run: node .github/scripts/validate-news.js
 
