@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#287ee3">
+    <title>“迎新杯”羽毛球赛竞赛规程 · 长理羽协</title>
+    <style>
+        @font-face {
+            font-family: "MyFont";
+            src: url("../zh-cn.woff2") format("woff2"),
+                 url("../zh-cn-subset.ttf") format("truetype");
+            font-weight: normal;
+            font-style: normal;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html, body {
+            height: 100%;
+            overflow: hidden;
+            font-family: "MyFont", "Microsoft YaHei", Arial, sans-serif;
+        }
+
+        @keyframes heroFade {
+            from { opacity: 0; transform: scale(1.04) translateZ(0); }
+            to   { opacity: 1; transform: scale(1)    translateZ(0); }
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(60px); opacity: 0; }
+            to   { transform: translateY(0);    opacity: 1; }
+        }
+
+        @keyframes cardIn {
+            from { transform: translateY(24px); opacity: 0; }
+            to   { transform: translateY(0);    opacity: 1; }
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            height: 100dvh;
+        }
+
+        /* ================= 顶部标题栏 ================= */
+        .topbar {
+            position: relative;
+            flex: 0 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 14px 28px;
+            background: linear-gradient(135deg, #1f3a8a 0%, #287ee3 55%, #7a4fe0 100%);
+            animation: heroFade 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        .hero-title {
+            color: #ffffff;
+            font-size: 1.6rem;
+            font-weight: bold;
+            letter-spacing: 0.1em;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .back-btn {
+            flex: 0 0 auto;
+            padding: 8px 18px;
+            font-size: 0.95rem;
+            color: #ffffff;
+            background: rgba(0, 0, 0, 0.28);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            user-select: none;
+            white-space: nowrap;
+            transition: background 0.25s ease, padding-right 0.25s ease;
+        }
+
+        /* 标题栏右侧按钮组 */
+        .topbar-actions {
+            flex: 0 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* 语言切换按钮：与返回按钮同款，描边更亮以提示可点 */
+        .lang-btn {
+            flex: 0 0 auto;
+            padding: 8px 16px;
+            font-size: 0.95rem;
+            font-family: inherit;
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            cursor: pointer;
+            user-select: none;
+            white-space: nowrap;
+            letter-spacing: 0.04em;
+            transition: background 0.25s ease, padding-right 0.25s ease;
+        }
+
+        .back-btn:hover,
+        .lang-btn:hover { background: rgba(0, 0, 0, 0.55); padding-right: 24px; }
+
+        /* ================= 内容区 ================= */
+        .panel {
+            flex: 1 1 auto;
+            min-height: 0;
+            background: #287ee3;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 24px 28px;
+            padding-bottom: calc(24px + env(safe-area-inset-bottom));
+            gap: 18px;
+            overflow-y: auto;
+            animation: slideUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+        }
+
+        /* 规程卡片 */
+        .rule-card {
+            width: 100%;
+            max-width: 820px;
+            flex: 0 0 auto;
+            background: #ffffff;
+            border: 2px solid #d0d7de;
+            border-left: 10px solid #287ee3;
+            padding: 26px 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            font-family: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB",
+                         "Heiti SC", "WenQuanYi Micro Hei", Arial, sans-serif;
+            animation: cardIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        .rule-card .card-head {
+            font-size: 1.35rem;
+            font-weight: bold;
+            color: #1f3a8a;
+            line-height: 1.5;
+        }
+
+        .rule-card .card-lead {
+            font-size: 0.98rem;
+            color: #555;
+            line-height: 1.85;
+            margin-bottom: 4px;
+        }
+
+        /* 小节：标题 + 内容 */
+        .rule-card .sec {
+            padding-top: 16px;
+            margin-top: 12px;
+            border-top: 1px dashed #c8d5e6;
+        }
+
+        .rule-card .sec:first-of-type {
+            border-top: none;
+            margin-top: 0;
+            padding-top: 0;
+        }
+
+        .rule-card .sec-title {
+            font-size: 1.06rem;
+            font-weight: bold;
+            color: #1f3a8a;
+            line-height: 1.6;
+            margin-bottom: 6px;
+        }
+
+        .rule-card .sec p,
+        .rule-card .sec li {
+            font-size: 0.98rem;
+            color: #444;
+            line-height: 1.85;
+        }
+
+        .rule-card .sec ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .rule-card .sec li {
+            position: relative;
+            padding-left: 1.25em;
+        }
+
+        .rule-card .sec li::before {
+            content: "";
+            position: absolute;
+            left: 0.35em;
+            top: 0.78em;
+            width: 5px;
+            height: 5px;
+            background: #287ee3;
+        }
+
+        /* 键值小表（时间 / 地点 / 项目等） */
+        .rule-card .kv {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin: 2px 0 4px;
+        }
+
+        .rule-card .kv-row {
+            display: flex;
+            gap: 10px;
+            font-size: 0.98rem;
+            color: #444;
+            line-height: 1.8;
+            padding: 8px 12px;
+            background: #f7f9fc;
+            border-left: 4px solid #287ee3;
+        }
+
+        .rule-card .kv-row .k {
+            flex: 0 0 auto;
+            min-width: 5.6em;
+            font-weight: bold;
+            color: #1f3a8a;
+        }
+
+        .rule-card .kv-row .v { flex: 1 1 auto; min-width: 0; }
+
+        /* 强调说明 */
+        .rule-card .sec .hl {
+            margin-top: 10px;
+            padding: 10px 14px;
+            font-size: 0.94rem;
+            font-weight: bold;
+            color: #d21f1f;
+            background: #fdf0f0;
+            border-left: 4px solid #d21f1f;
+            line-height: 1.8;
+        }
+
+        .rule-card .card-foot {
+            margin-top: 18px;
+            padding-top: 12px;
+            border-top: 1px dashed #c8d5e6;
+            font-size: 0.86rem;
+            color: #8794a5;
+            line-height: 1.8;
+        }
+
+        /* 页脚说明 */
+        .foot-note {
+            max-width: 820px;
+            color: rgba(255, 255, 255, 0.92);
+            font-size: 0.86rem;
+            line-height: 1.8;
+            text-align: center;
+            padding-bottom: 6px;
+        }
+
+        /* ================= 移动端适配 ================= */
+        body { -webkit-tap-highlight-color: transparent; }
+
+        /* 切到英文时正文改用西文字体，避免中文字体把英文渲染得过于松散 */
+        body.is-en .rule-card {
+            font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+        }
+
+        @media (hover: none) {
+            .back-btn:hover { padding-right: 18px; background: rgba(0, 0, 0, 0.28); }
+            .lang-btn:hover { padding-right: 16px; background: rgba(255, 255, 255, 0.16); }
+        }
+
+        @media (max-width: 720px) {
+            .topbar { padding: 12px 16px; }
+            .hero-title { font-size: 1.35rem; }
+            .panel { padding: 16px; padding-bottom: calc(16px + env(safe-area-inset-bottom)); gap: 14px; }
+            .rule-card { padding: 22px 20px; }
+        }
+
+        @media (max-width: 480px) {
+            .topbar { padding: 10px 14px; }
+            .hero-title { font-size: 1.2rem; letter-spacing: 0.06em; }
+            .back-btn { padding: 7px 12px; font-size: 0.85rem; }
+            .lang-btn { padding: 7px 10px; font-size: 0.85rem; }
+
+            .panel { padding: 12px 14px; padding-bottom: calc(12px + env(safe-area-inset-bottom)); gap: 12px; }
+            .rule-card { padding: 18px 16px; border-left-width: 8px; }
+            .rule-card .card-head { font-size: 1.16rem; }
+            .rule-card .card-lead { font-size: 0.92rem; }
+            .rule-card .sec-title { font-size: 1rem; }
+            .rule-card .sec p,
+            .rule-card .sec li,
+            .rule-card .kv-row { font-size: 0.92rem; }
+            .rule-card .kv-row { flex-direction: column; gap: 2px; }
+        }
+
+        @media (max-width: 360px) {
+            .hero-title { font-size: 1.05rem; }
+            .back-btn { font-size: 0.78rem; padding: 6px 10px; }
+            .lang-btn { font-size: 0.78rem; padding: 6px 8px; }
+        }
+
+        @media (max-height: 480px) {
+            .topbar { padding: 8px 16px; }
+            .hero-title { font-size: 1.1rem; }
+            .panel { padding: 12px 20px; gap: 10px; }
+        }
+
+        /* 打印：只保留规程正文，去掉彩色背景 */
+        @media print {
+            html, body { height: auto; overflow: visible; }
+            .container { height: auto; }
+            .topbar, .foot-note { display: none; }
+            .panel { background: #ffffff; padding: 0; overflow: visible; animation: none; }
+            .rule-card { border: none; border-left: none; padding: 0; animation: none; max-width: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="topbar">
+            <div class="hero-title" data-i18n="hero_title">长理羽协 · “迎新杯”竞赛规程</div>
+            <div class="topbar-actions">
+                <button class="lang-btn" id="lang-btn" type="button"
+                        aria-label="Switch language / 切换语言">English</button>
+                <div class="back-btn" data-i18n="back" onclick="window.location.href='news.html'">返回动态 &rarr;</div>
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="rule-card">
+                <div class="card-head" data-i18n="card_head">2026 年长沙理工大学阳光体育“迎新杯”羽毛球赛竞赛规程</div>
+                <div class="card-lead" data-i18n-html="lead">
+                    为丰富大学生文体生活，全面贯彻德智体美劳全面发展的教育方针，响应大学生社团文化的号召，
+                    弘扬羽毛球文化，推进校园体育文化开展，为羽毛球爱好者提供互相交流、相互切磋的平台，
+                    并突出<strong>“以球会友、迎新聚力”</strong>的活动主题，特举办本次比赛。
+                </div>
+
+                <!-- 一、比赛时间及地点 -->
+                <div class="sec">
+                    <div class="sec-title" data-i18n="s1">一、比赛时间及地点</div>
+                    <div class="kv">
+                        <div class="kv-row"><span class="k" data-i18n="k_time">时间</span>
+                            <span class="v" data-i18n="v_time">2026 年 12 月 13 日、15 日</span></div>
+                        <div class="kv-row"><span class="k" data-i18n="k_place">地点</span>
+                            <span class="v" data-i18n="v_place">长沙理工大学云塘校区体育馆羽毛球场</span></div>
+                    </div>
+                </div>
+
+                <!-- 二、比赛项目及形式 -->
+                <div class="sec">
+                    <div class="sec-title" data-i18n="s2">二、比赛项目及形式</div>
+                    <ul>
+                        <li data-i18n="s2_1">比赛项目：男双、女双、混双。</li>
+                        <li data-i18n-html="s2_2">比赛采用<strong>淘汰制</strong>。</li>
+                    </ul>
+                </div>
+
+                <!-- 三、参赛人员 -->
+                <div class="sec">
+                    <div class="sec-title" data-i18n="s3">三、参赛人员</div>
+                    <p data-i18n="s3_1">凡本校在籍学生均可参加。</p>
+                </div>
+
+                <!-- 四、参赛方式 -->
+                <div class="sec">
+                    <div class="sec-title" data-i18n="s4">四、参赛方式</div>
+                    <ul>
+                        <li data-i18n="s4_1">本次比赛以个人自愿报名形式开展，双打项目不受院系限制，可自由组队。</li>
+                        <li data-i18n="s4_2">每名运动员最多可报名参加一个项目，超出限制报名的项目视为无效。</li>
+                        <li data-i18n="s4_3">报名方式：填写赛事统一报名表，在规定时间内发送至指定邮箱。</li>
+                        <li data-i18n="s4_4">12 月 11 日晚上 20:00 进行线上抽签，确定各项目淘汰赛对阵。</li>
+                        <li data-i18n="s4_5">裁判人员：本届比赛的主裁判均由有经验的裁判员担任；志愿者由裁判队招募选拔，
+                            并由组委会统一进行裁判培训。</li>
+                    </ul>
+                </div>
+
+                <!-- 五、竞赛办法 -->
+                <div class="sec">
+                    <div class="sec-title" data-i18n="s5">五、竞赛办法</div>
+
+                    <p data-i18n-html="s5_1"><strong>（1）比赛规则</strong><br>
+                        采用中国羽协审定的最新《羽毛球竞赛规则》及世界羽联公布的最新规则。</p>
+
+                    <p data-i18n-html="s5_2"><strong>（2）项目说明</strong><br>
+                        本次比赛为单项赛，设置男双、女双、混双三个项目；各项目独立竞赛，分别决出名次。</p>
+
+                    <p data-i18n-html="s5_3"><strong>（3）种子队伍</strong><br>
+                        本届比赛不设立种子选手/组合，全部参赛选手、组合采用随机抽签确定淘汰赛对位。</p>
+
+                    <p data-i18n-html="s5_4"><strong>（4）赛制说明</strong></p>
+                    <ul>
+                        <li data-i18n-html="s5_5">本次赛事全程采用<strong>单败淘汰赛</strong>，不设败者组与 5-8 名排位赛。</li>
+                        <li data-i18n-html="s5_6">每场比赛采用<strong>三局两胜制</strong>，每局 21 分，<strong>不加分</strong>，
+                            先到 21 分即获胜；决胜局一方先到 11 分时交换场区。</li>
+                        <li data-i18n="s5_7">抽签后生成各项目签表；若参赛人数不是 2 的幂次，则设置轮空，
+                            轮空选手/组合直接晋级下一轮。</li>
+                        <li data-i18n="s5_8">名次判定：两场半决赛胜者进入决赛争夺冠、亚军；
+                            两场半决赛负者进行季军赛决出第三名。</li>
+                    </ul>
+                </div>
+
+                <!-- 六、奖励方法 -->
+                <div class="sec">
+                    <div class="sec-title" data-i18n="s6">六、奖励方法</div>
+                    <ul>
+                        <li data-i18n="s6_1">各单项奖励前三名，颁发奖牌及证书。</li>
+                        <li data-i18n="s6_2">优秀裁判员若干名，颁发证书。</li>
+                        <li data-i18n="s6_3">优秀志愿者若干名，颁发证书。</li>
+                    </ul>
+                </div>
+
+                <!-- 七、申诉与仲裁 -->
+                <div class="sec">
+                    <div class="sec-title" data-i18n="s7">七、申诉与仲裁</div>
+                    <ul>
+                        <li data-i18n="s7_1">运动员有权就赛事各方面向比赛仲裁委员会递交申诉表提出申诉。申诉方应主动提供证据
+                            或有价值的线索，无任何根据者不予受理；已处理过的申诉内容不予受理，
+                            除非有新的明确证据，此时将撤销原有错误仲裁结果，并根据新证据作出仲裁。</li>
+                        <li data-i18n-html="s7_2">比赛仲裁委员会在比赛结束前均受理申诉。比赛日提请申诉的，应缴纳
+                            <strong>100 元/次</strong>的申诉费；申诉方应按裁判长（副裁判长）的要求继续完成比赛，
+                            否则按罢赛处理，比赛结果由组委会根据仲裁结果确定。</li>
+                        <li data-i18n="s7_3">仲裁委员会须在三个工作日内给出明确答复及答复理由；胜诉则退回申诉费用。
+                            该费用纳入组委会统一管理及使用。</li>
+                    </ul>
+                </div>
+
+                <!-- 八、比赛相关 -->
+                <div class="sec">
+                    <div class="sec-title" data-i18n="s8">八、比赛相关</div>
+                    <ul>
+                        <li data-i18n="s8_1">比赛用球：由参赛选手自带比赛用球，赛前双方协商选用；若协商不一致，
+                            则由本场主裁判指定。</li>
+                        <li data-i18n="s8_2">所有参赛运动员必须携带有效证件（学生证、校园卡、身份证）参赛，赛前检录。
+                            未携带有效证件者视为弃权。</li>
+                        <li data-i18n="s8_3">弃权：一场比赛中凡因伤病或其他原因不能继续比赛者，按本场比赛弃权论；
+                            一场比赛运动员迟到 5 分钟者，判该运动员该场比赛弃权。</li>
+                        <li data-i18n="s8_4">罢赛：运动员不论何种原因造成比赛不能进行或中断比赛，或临赛前拒绝出场、
+                            赛后拒绝领奖等，超过 5 分钟者（经劝解说服教育后计算时间）为罢赛，
+                            按比赛弃权处理。</li>
+                    </ul>
+                </div>
+
+                <!-- 九、注意事项 -->
+                <div class="sec">
+                    <div class="sec-title" data-i18n="s9">九、注意事项</div>
+                    <ul>
+                        <li data-i18n="s9_1">各参赛选手务必坚持“友谊第一、比赛第二”的原则，认真参赛，顽强拼搏，
+                            赛出风格，赛出水平。</li>
+                        <li data-i18n="s9_2">各参赛队务必服从裁判员的裁决。如对裁决有异议，可向裁判长反映，由裁判长裁决；
+                            如仍有异议，可向比赛仲裁委员会申诉，由仲裁委员会裁决。</li>
+                        <li data-i18n="s9_3">各参赛选手务必遵纪守法，严格执行竞赛规程、比赛日程和赛场纪律，自觉维护比赛秩序。
+                            比赛中如发生打、骂裁判员或对方人员的现象，取消当事人比赛资格，情节严重者通报批评。</li>
+                        <li data-i18n-html="s9_4">参赛运动员必须在每场比赛开始前 <strong>20 分钟</strong>报到检录，
+                            否则按本局弃权论。</li>
+                    </ul>
+                    <div class="hl" data-i18n="hl">
+                        请务必携带有效证件并提前 20 分钟到场检录；本规程未尽事宜，
+                        最终解释权属赛事组委会。
+                    </div>
+                </div>
+
+                <div class="card-foot" data-i18n="foot">
+                    本页内容摘自《2026 年长沙理工大学阳光体育“迎新杯”羽毛球赛竞赛规程》。
+                    如与组委会最终发布文件不一致，以组委会文件为准。
+                </div>
+            </div>
+
+            <div class="foot-note" data-i18n="page_foot">
+                长沙理工大学羽毛球协会 · 赛事信息以组委会通知为准
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================================
+        // 中英双语切换（零依赖）
+        //   - 页面默认中文；点右上角按钮切换 English，再点切回中文。
+        //   - 纯文本用 data-i18n，含 <strong>/<br> 的片段用 data-i18n-html。
+        //   - 语言选择记在 URL 的 ?lang=en 与 localStorage，刷新/分享都保持。
+        //   - 想改文案：只改下面 I18N 里的字符串；HTML 里的中文原样保留，
+        //     作为脚本不可用时的兜底内容。
+        // ============================================================
+        var I18N = {
+            zh: {
+                docTitle: '“迎新杯”羽毛球赛竞赛规程 · 长理羽协',
+                langBtn: 'English',
+                hero_title: '长理羽协 · “迎新杯”竞赛规程',
+                back: '返回动态 \u2192',
+                card_head: '2026 年长沙理工大学阳光体育“迎新杯”羽毛球赛竞赛规程',
+                lead: '为丰富大学生文体生活，全面贯彻德智体美劳全面发展的教育方针，响应大学生社团文化的号召，' +
+                      '弘扬羽毛球文化，推进校园体育文化开展，为羽毛球爱好者提供互相交流、相互切磋的平台，' +
+                      '并突出<strong>“以球会友、迎新聚力”</strong>的活动主题，特举办本次比赛。',
+
+                s1: '一、比赛时间及地点',
+                k_time: '时间',
+                v_time: '2026 年 12 月 13 日、15 日',
+                k_place: '地点',
+                v_place: '长沙理工大学云塘校区体育馆羽毛球场',
+
+                s2: '二、比赛项目及形式',
+                s2_1: '比赛项目：男双、女双、混双。',
+                s2_2: '比赛采用<strong>淘汰制</strong>。',
+
+                s3: '三、参赛人员',
+                s3_1: '凡本校在籍学生均可参加。',
+
+                s4: '四、参赛方式',
+                s4_1: '本次比赛以个人自愿报名形式开展，双打项目不受院系限制，可自由组队。',
+                s4_2: '每名运动员最多可报名参加一个项目，超出限制报名的项目视为无效。',
+                s4_3: '报名方式：填写赛事统一报名表，在规定时间内发送至指定邮箱。',
+                s4_4: '12 月 11 日晚上 20:00 进行线上抽签，确定各项目淘汰赛对阵。',
+                s4_5: '裁判人员：本届比赛的主裁判均由有经验的裁判员担任；志愿者由裁判队招募选拔，' +
+                      '并由组委会统一进行裁判培训。',
+
+                s5: '五、竞赛办法',
+                s5_1: '<strong>（1）比赛规则</strong><br>采用中国羽协审定的最新《羽毛球竞赛规则》' +
+                      '及世界羽联公布的最新规则。',
+                s5_2: '<strong>（2）项目说明</strong><br>本次比赛为单项赛，设置男双、女双、混双三个项目；' +
+                      '各项目独立竞赛，分别决出名次。',
+                s5_3: '<strong>（3）种子队伍</strong><br>本届比赛不设立种子选手/组合，' +
+                      '全部参赛选手、组合采用随机抽签确定淘汰赛对位。',
+                s5_4: '<strong>（4）赛制说明</strong>',
+                s5_5: '本次赛事全程采用<strong>单败淘汰赛</strong>，不设败者组与 5-8 名排位赛。',
+                s5_6: '每场比赛采用<strong>三局两胜制</strong>，每局 21 分，<strong>不加分</strong>，' +
+                      '先到 21 分即获胜；决胜局一方先到 11 分时交换场区。',
+                s5_7: '抽签后生成各项目签表；若参赛人数不是 2 的幂次，则设置轮空，' +
+                      '轮空选手/组合直接晋级下一轮。',
+                s5_8: '名次判定：两场半决赛胜者进入决赛争夺冠、亚军；' +
+                      '两场半决赛负者进行季军赛决出第三名。',
+
+                s6: '六、奖励方法',
+                s6_1: '各单项奖励前三名，颁发奖牌及证书。',
+                s6_2: '优秀裁判员若干名，颁发证书。',
+                s6_3: '优秀志愿者若干名，颁发证书。',
+
+                s7: '七、申诉与仲裁',
+                s7_1: '运动员有权就赛事各方面向比赛仲裁委员会递交申诉表提出申诉。申诉方应主动提供证据' +
+                      '或有价值的线索，无任何根据者不予受理；已处理过的申诉内容不予受理，' +
+                      '除非有新的明确证据，此时将撤销原有错误仲裁结果，并根据新证据作出仲裁。',
+                s7_2: '比赛仲裁委员会在比赛结束前均受理申诉。比赛日提请申诉的，应缴纳' +
+                      '<strong>100 元/次</strong>的申诉费；申诉方应按裁判长（副裁判长）的要求继续完成比赛，' +
+                      '否则按罢赛处理，比赛结果由组委会根据仲裁结果确定。',
+                s7_3: '仲裁委员会须在三个工作日内给出明确答复及答复理由；胜诉则退回申诉费用。' +
+                      '该费用纳入组委会统一管理及使用。',
+
+                s8: '八、比赛相关',
+                s8_1: '比赛用球：由参赛选手自带比赛用球，赛前双方协商选用；若协商不一致，' +
+                      '则由本场主裁判指定。',
+                s8_2: '所有参赛运动员必须携带有效证件（学生证、校园卡、身份证）参赛，赛前检录。' +
+                      '未携带有效证件者视为弃权。',
+                s8_3: '弃权：一场比赛中凡因伤病或其他原因不能继续比赛者，按本场比赛弃权论；' +
+                      '一场比赛运动员迟到 5 分钟者，判该运动员该场比赛弃权。',
+                s8_4: '罢赛：运动员不论何种原因造成比赛不能进行或中断比赛，或临赛前拒绝出场、' +
+                      '赛后拒绝领奖等，超过 5 分钟者（经劝解说服教育后计算时间）为罢赛，' +
+                      '按比赛弃权处理。',
+
+                s9: '九、注意事项',
+                s9_1: '各参赛选手务必坚持“友谊第一、比赛第二”的原则，认真参赛，顽强拼搏，' +
+                      '赛出风格，赛出水平。',
+                s9_2: '各参赛队务必服从裁判员的裁决。如对裁决有异议，可向裁判长反映，由裁判长裁决；' +
+                      '如仍有异议，可向比赛仲裁委员会申诉，由仲裁委员会裁决。',
+                s9_3: '各参赛选手务必遵纪守法，严格执行竞赛规程、比赛日程和赛场纪律，自觉维护比赛秩序。' +
+                      '比赛中如发生打、骂裁判员或对方人员的现象，取消当事人比赛资格，情节严重者通报批评。',
+                s9_4: '参赛运动员必须在每场比赛开始前 <strong>20 分钟</strong>报到检录，否则按本局弃权论。',
+                hl: '请务必携带有效证件并提前 20 分钟到场检录；本规程未尽事宜，最终解释权属赛事组委会。',
+                foot: '本页内容摘自《2026 年长沙理工大学阳光体育“迎新杯”羽毛球赛竞赛规程》。' +
+                      '如与组委会最终发布文件不一致，以组委会文件为准。',
+                page_foot: '长沙理工大学羽毛球协会 · 赛事信息以组委会通知为准'
+            },
+
+            en: {
+                docTitle: 'Welcome Cup Badminton Tournament \u2013 Rules and Regulations \u00b7 CSUST Badminton Association',
+                langBtn: '中文',
+                hero_title: 'CSUST Badminton Association \u00b7 Welcome Cup Rules',
+                back: 'Back to News \u2192',
+                card_head: '2026 CSUST Sunshine Sports \u201cWelcome Cup\u201d Badminton Tournament \u2013 Rules and Regulations',
+                lead: 'To enrich campus cultural and sporting life, fully implement the policy of all-round ' +
+                      'development in morals, intelligence, physique, aesthetics and labour, answer the call of ' +
+                      'student club culture, promote badminton culture and campus sport, and provide badminton ' +
+                      'lovers with a platform for exchange and friendly competition, this tournament is held under ' +
+                      'the theme of <strong>\u201cFriendship through Badminton, Strength in Welcoming the New\u201d</strong>.',
+
+                s1: '1. Date and Venue',
+                k_time: 'Date',
+                v_time: '13 and 15 December 2026',
+                k_place: 'Venue',
+                v_place: 'Badminton Courts, Gymnasium, Yuntang Campus, Changsha University of Science and Technology',
+
+                s2: '2. Events and Format',
+                s2_1: 'Events: Men\u2019s Doubles, Women\u2019s Doubles, Mixed Doubles.',
+                s2_2: 'The tournament is played in a <strong>knock-out</strong> format.',
+
+                s3: '3. Eligibility',
+                s3_1: 'Open to all currently enrolled students of the university.',
+
+                s4: '4. How to Enter',
+                s4_1: 'Entry is voluntary and individual. Doubles events are not restricted by department or ' +
+                      'faculty, and players may form their own pairs.',
+                s4_2: 'Each player may enter at most one event. Entries beyond this limit are invalid.',
+                s4_3: 'Entry method: complete the official entry form and send it to the designated email address ' +
+                      'within the specified period.',
+                s4_4: 'The online draw will be held at 20:00 on 11 December to determine the knock-out brackets ' +
+                      'for each event.',
+                s4_5: 'Officials: all umpires are experienced referees. Volunteers are recruited and selected by ' +
+                      'the referee team and receive unified umpire training from the organizing committee.',
+
+                s5: '5. Competition Regulations',
+                s5_1: '<strong>(1) Playing Rules</strong><br>The latest Badminton Competition Rules approved by the ' +
+                      'Chinese Badminton Association and the latest rules published by the BWF shall apply.',
+                s5_2: '<strong>(2) Events</strong><br>This is an individual tournament with three events: ' +
+                      'Men\u2019s Doubles, Women\u2019s Doubles and Mixed Doubles. Each event is contested ' +
+                      'independently and ranked separately.',
+                s5_3: '<strong>(3) Seeding</strong><br>No seeded players or pairs are designated. All players and ' +
+                      'pairs are placed in the knock-out bracket by random draw.',
+                s5_4: '<strong>(4) Format</strong>',
+                s5_5: 'The tournament is a <strong>single-elimination knock-out</strong> throughout; there is no ' +
+                      'losers\u2019 bracket and no 5th to 8th place play-offs.',
+                s5_6: 'Each match is <strong>best of three games</strong>, each game to <strong>21 points</strong>, ' +
+                      '<strong>no setting</strong> \u2014 the first side to reach 21 wins the game. In the ' +
+                      'deciding game, sides change ends when one side first reaches 11 points.',
+                s5_7: 'Brackets are generated for each event after the draw. If the number of entries is not a ' +
+                      'power of two, byes are allocated and those players or pairs advance directly to the next ' +
+                      'round.',
+                s5_8: 'Final ranking: the winners of the two semi-finals meet in the final for 1st and 2nd place; ' +
+                      'the losers of the two semi-finals play a third-place match to decide 3rd place.',
+
+                s6: '6. Awards',
+                s6_1: 'The top three in each event receive medals and certificates.',
+                s6_2: 'Selected outstanding umpires receive certificates.',
+                s6_3: 'Selected outstanding volunteers receive certificates.',
+
+                s7: '7. Appeals and Arbitration',
+                s7_1: 'Players have the right to submit an appeal to the Tournament Arbitration Committee on any ' +
+                      'aspect of the tournament. The appellant shall proactively provide evidence or useful leads; ' +
+                      'appeals without any basis will not be accepted. Matters already handled will not be ' +
+                      'reconsidered unless new and clear evidence is provided, in which case the previous ' +
+                      'erroneous decision will be withdrawn and a new decision made on the new evidence.',
+                s7_2: 'The Arbitration Committee accepts appeals until the end of the tournament. Appeals filed on ' +
+                      'a match day require an appeal fee of <strong>RMB 100 per appeal</strong>. The appellant ' +
+                      'shall continue to complete the match as required by the chief umpire (or deputy chief ' +
+                      'umpire); otherwise it shall be treated as a walkover, and the result of the match will be ' +
+                      'determined by the organizing committee according to the arbitration outcome.',
+                s7_3: 'The Arbitration Committee must give a clear reply and the reasons within three working days. ' +
+                      'The appeal fee is refunded if the appeal succeeds. All fees are managed and used by the ' +
+                      'organizing committee.',
+
+                s8: '8. Match Arrangements',
+                s8_1: 'Shuttles: players bring their own shuttles, and the two sides agree before the match which ' +
+                      'to use; if they cannot agree, the match umpire decides.',
+                s8_2: 'All players must bring valid identification (student ID, campus card or national ID card) ' +
+                      'for check-in before the match. Those without valid identification are treated as ' +
+                      'withdrawing.',
+                s8_3: 'Withdrawal: a player who cannot continue in a match due to injury or any other reason is ' +
+                      'deemed to have withdrawn from that match. A player who is 5 minutes late for a match is ' +
+                      'deemed to have withdrawn from that match.',
+                s8_4: 'Walkover: if a match cannot start or is interrupted for any reason, or a player refuses to ' +
+                      'play before the match or refuses to attend the award ceremony afterwards, for more than ' +
+                      '5 minutes (time counted after persuasion), it shall be treated as a walkover and handled ' +
+                      'as a withdrawal.',
+
+                s9: '9. Notes',
+                s9_1: 'All players shall follow the principle of \u201cfriendship first, competition second\u201d, ' +
+                      'play earnestly and tenaciously, and show both good sportsmanship and good skill.',
+                s9_2: 'All teams shall respect the decisions of the umpires. Any disagreement with a decision may ' +
+                      'be raised with the chief umpire, who will decide. If disagreement remains, an appeal may ' +
+                      'be filed with the Tournament Arbitration Committee, whose decision is final.',
+                s9_3: 'All players shall obey the law and the rules, strictly follow these regulations, the match ' +
+                      'schedule and venue discipline, and maintain order. Any player who strikes or verbally ' +
+                      'abuses an umpire or an opponent will be disqualified; serious cases will be publicly ' +
+                      'criticized.',
+                s9_4: 'Players must report for check-in at least <strong>20 minutes</strong> before each match ' +
+                      'begins, otherwise they are deemed to have withdrawn from that match.',
+                hl: 'Please bring valid identification and arrive for check-in 20 minutes early. Matters not ' +
+                    'covered by these regulations shall be interpreted by the organizing committee.',
+                foot: 'This page is excerpted from the 2026 CSUST Sunshine Sports \u201cWelcome Cup\u201d ' +
+                      'Badminton Tournament Rules and Regulations. If there is any discrepancy with the final ' +
+                      'document issued by the organizing committee, the latter shall prevail.',
+                page_foot: 'Badminton Association of Changsha University of Science and Technology \u00b7 ' +
+                           'Official information is subject to committee notices'
+            }
+        };
+
+        var STORAGE_KEY = 'csustbc-news-lang';
+
+        function detectLang() {
+            // 1) URL 参数优先（便于分享英文版链接）
+            var m = /[?&]lang=([a-zA-Z-]+)/.exec(window.location.search || '');
+            if (m) {
+                var v = m[1].toLowerCase();
+                if (v.indexOf('en') === 0) return 'en';
+                if (v.indexOf('zh') === 0) return 'zh';
+            }
+            // 2) 上次的选择
+            try {
+                var saved = window.localStorage.getItem(STORAGE_KEY);
+                if (saved === 'en' || saved === 'zh') return saved;
+            } catch (e) { /* 隐私模式忽略 */ }
+            // 3) 浏览器语言：非中文则显示英文
+            var nav = (navigator.language || '').toLowerCase();
+            return nav.indexOf('zh') === 0 ? 'zh' : 'en';
+        }
+
+        function applyLang(lang) {
+            var dict = I18N[lang] || I18N.zh;
+            var isEn = lang === 'en';
+
+            document.documentElement.lang = isEn ? 'en' : 'zh-CN';
+            document.body.classList.toggle('is-en', isEn);
+            document.title = dict.docTitle;
+
+            // 纯文本
+            var nodes = document.querySelectorAll('[data-i18n]');
+            for (var i = 0; i < nodes.length; i++) {
+                var key = nodes[i].getAttribute('data-i18n');
+                if (dict[key] != null) nodes[i].textContent = dict[key];
+            }
+            // 含行内标签的片段
+            var htmlNodes = document.querySelectorAll('[data-i18n-html]');
+            for (var j = 0; j < htmlNodes.length; j++) {
+                var hKey = htmlNodes[j].getAttribute('data-i18n-html');
+                if (dict[hKey] != null) htmlNodes[j].innerHTML = dict[hKey];
+            }
+
+            // 按钮文字：显示“要切换到的语言”
+            document.getElementById('lang-btn').textContent = dict.langBtn;
+
+            try { window.localStorage.setItem(STORAGE_KEY, lang); } catch (e) { /* 忽略 */ }
+        }
+
+        var currentLang = detectLang();
+        applyLang(currentLang);
+
+        var langBtnEl = document.getElementById('lang-btn');
+        langBtnEl.addEventListener('click', function () {
+            currentLang = currentLang === 'en' ? 'zh' : 'en';
+            applyLang(currentLang);
+        });
+        // 键盘可操作
+        langBtnEl.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                langBtnEl.click();
+            }
+        });
+    </script>
+</body>
+</html>
