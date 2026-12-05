@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#287ee3">
+    <title>迎新杯报名查询 · 长理羽协</title>
+    <style>
+        @font-face {
+            font-family: "MyFont";
+            src: url("../zh-cn.woff2") format("woff2"),
+                 url("../zh-cn-subset.ttf") format("truetype");
+            font-weight: normal;
+            font-style: normal;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html, body {
+            height: 100%;
+            overflow: hidden;
+            font-family: "MyFont", "Microsoft YaHei", Arial, sans-serif;
+        }
+
+        @keyframes heroFade {
+            from { opacity: 0; transform: scale(1.04) translateZ(0); }
+            to   { opacity: 1; transform: scale(1)    translateZ(0); }
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(60px); opacity: 0; }
+            to   { transform: translateY(0);    opacity: 1; }
+        }
+
+        @keyframes cardIn {
+            from { transform: translateY(24px); opacity: 0; }
+            to   { transform: translateY(0);    opacity: 1; }
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            height: 100dvh;
+        }
+
+        /* ================= 顶部标题栏 ================= */
+        .topbar {
+            position: relative;
+            flex: 0 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 14px 28px;
+            background: linear-gradient(135deg, #1f3a8a 0%, #287ee3 55%, #7a4fe0 100%);
+            animation: heroFade 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        .hero-title {
+            color: #ffffff;
+            font-size: 1.6rem;
+            font-weight: bold;
+            letter-spacing: 0.1em;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .back-btn {
+            flex: 0 0 auto;
+            padding: 8px 18px;
+            font-size: 0.95rem;
+            color: #ffffff;
+            background: rgba(0, 0, 0, 0.28);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            user-select: none;
+            white-space: nowrap;
+            transition: background 0.25s ease, padding-right 0.25s ease;
+        }
+
+        .back-btn:hover { background: rgba(0, 0, 0, 0.55); padding-right: 24px; }
+
+        /* ================= 内容区 ================= */
+        .panel {
+            flex: 1 1 auto;
+            min-height: 0;
+            background: #287ee3;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 24px 28px;
+            padding-bottom: calc(24px + env(safe-area-inset-bottom));
+            gap: 18px;
+            overflow-y: auto;
+            animation: slideUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+        }
+
+        /* 查询卡片 */
+        .query-card {
+            width: 100%;
+            max-width: 620px;
+            flex: 0 0 auto;
+            background: #ffffff;
+            border: 2px solid #d0d7de;
+            padding: 26px 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            font-family: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB",
+                         "Heiti SC", "WenQuanYi Micro Hei", Arial, sans-serif;
+            animation: cardIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        .query-card .card-lead {
+            font-size: 0.98rem;
+            color: #555;
+            line-height: 1.7;
+        }
+
+        .field { display: flex; flex-direction: column; gap: 6px; }
+
+        .field label {
+            font-size: 0.9rem;
+            font-weight: bold;
+            color: #1f3a8a;
+        }
+
+        .field input {
+            width: 100%;
+            padding: 12px 14px;
+            font-size: 1rem;
+            font-family: inherit;
+            color: #222;
+            background: #f7f9fc;
+            border: 1px solid #c3cedb;
+            border-radius: 0;
+            outline: none;
+            transition: border-color 0.2s ease, background 0.2s ease;
+        }
+
+        .field input:focus {
+            border-color: #287ee3;
+            background: #ffffff;
+            box-shadow: 0 0 0 3px rgba(40, 126, 227, 0.14);
+        }
+
+        .field input.is-error { border-color: #d21f1f; background: #fff6f6; }
+
+        .submit-btn {
+            margin-top: 4px;
+            padding: 13px 20px;
+            font-size: 1.05rem;
+            font-weight: bold;
+            font-family: inherit;
+            color: #ffffff;
+            background: linear-gradient(135deg, #1f3a8a 0%, #287ee3 100%);
+            border: none;
+            cursor: pointer;
+            letter-spacing: 0.08em;
+            transition: filter 0.2s ease, transform 0.1s ease;
+        }
+
+        .submit-btn:hover  { filter: brightness(1.12); }
+        .submit-btn:active { transform: translateY(1px); }
+
+        /* ================= 结果区 ================= */
+        .results { width: 100%; max-width: 620px; display: flex; flex-direction: column; gap: 14px; }
+
+        .result {
+            width: 100%;
+            background: #ffffff;
+            border: 2px solid #d0d7de;
+            border-left: 10px solid #287ee3;
+            padding: 22px 26px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            font-family: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB",
+                         "Heiti SC", "WenQuanYi Micro Hei", Arial, sans-serif;
+            animation: cardIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        .result.is-multi { border-left-color: #7a4fe0; }
+
+        .result .result-head {
+            font-size: 1.15rem;
+            font-weight: bold;
+            color: #1f3a8a;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .result .result-row {
+            display: flex;
+            gap: 10px;
+            font-size: 0.98rem;
+            color: #444;
+            line-height: 1.7;
+        }
+
+        .result .result-row .k {
+            flex: 0 0 auto;
+            min-width: 84px;
+            color: #7a8698;
+        }
+
+        .result .result-row .v { flex: 1 1 auto; word-break: break-all; }
+
+        /* 状态徽标 */
+        .badge {
+            display: inline-block;
+            padding: 3px 12px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            letter-spacing: 0.04em;
+            border: 1px solid transparent;
+        }
+
+        .badge.ok      { color: #1a7f37; background: #e8f6ec; border-color: #a9d8b5; }
+        .badge.pending { color: #9a6700; background: #fff8e1; border-color: #e6d4a0; }
+        .badge.role    { color: #1f3a8a; background: #eaf1fb; border-color: #a9c4e8; }
+
+        /* 空状态 / 提示卡 */
+        .notice {
+            width: 100%;
+            background: #ffffff;
+            border: 2px solid #d0d7de;
+            border-left: 10px solid #9a6700;
+            padding: 20px 24px;
+            color: #444;
+            font-size: 0.98rem;
+            line-height: 1.8;
+            font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+            animation: cardIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        .notice strong { color: #d21f1f; }
+        .notice .notice-head {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #1f3a8a;
+            margin-bottom: 6px;
+        }
+
+        .foot-note {
+            max-width: 620px;
+            color: rgba(255, 255, 255, 0.92);
+            font-size: 0.86rem;
+            line-height: 1.8;
+            text-align: center;
+            padding-bottom: 6px;
+        }
+
+        /* ================= 移动端适配 ================= */
+        body { -webkit-tap-highlight-color: transparent; }
+
+        @media (hover: none) {
+            .back-btn:hover { padding-right: 18px; background: rgba(0, 0, 0, 0.28); }
+        }
+
+        @media (max-width: 720px) {
+            .topbar { padding: 12px 16px; }
+            .hero-title { font-size: 1.35rem; }
+            .panel { padding: 16px; padding-bottom: calc(16px + env(safe-area-inset-bottom)); gap: 14px; }
+            .query-card { padding: 22px 20px; }
+        }
+
+        @media (max-width: 480px) {
+            .topbar { padding: 10px 14px; }
+            .hero-title { font-size: 1.2rem; letter-spacing: 0.06em; }
+            .back-btn { padding: 7px 12px; font-size: 0.85rem; }
+
+            .panel { padding: 12px 14px; padding-bottom: calc(12px + env(safe-area-inset-bottom)); gap: 12px; }
+            .query-card { padding: 18px 16px; gap: 14px; }
+            .query-card .card-lead { font-size: 0.92rem; }
+            .field input { padding: 11px 12px; font-size: 0.98rem; }
+            .submit-btn { font-size: 1rem; padding: 12px 16px; }
+            .result { padding: 18px 16px; border-left-width: 8px; }
+            .result .result-head { font-size: 1.06rem; }
+            .result .result-row { font-size: 0.94rem; }
+            .result .result-row .k { min-width: 72px; }
+        }
+
+        @media (max-width: 360px) {
+            .hero-title { font-size: 1.05rem; }
+            .back-btn { font-size: 0.78rem; padding: 6px 10px; }
+            .result .result-row { flex-direction: column; gap: 2px; }
+        }
+
+        @media (max-height: 480px) {
+            .topbar { padding: 8px 16px; }
+            .hero-title { font-size: 1.1rem; }
+            .panel { padding: 12px 20px; gap: 10px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="topbar">
+            <div class="hero-title">长理羽协 · 迎新杯报名查询</div>
+            <div class="back-btn" onclick="window.location.href='news.html'">返回动态 &rarr;</div>
+        </div>
+
+        <div class="panel">
+            <div class="query-card">
+                <div class="card-lead">
+                    请输入你的<strong>姓名</strong>查询“迎新杯”报名表的入库状态。<br>
+                    支持中文姓名与英文姓名（如 <em>DAHKIDAM NANG BAI</em>），英文不区分大小写与空格。
+                </div>
+
+                <div class="field">
+                    <label for="input-name">姓名</label>
+                    <input id="input-name" type="text" inputmode="text"
+                           autocomplete="name" placeholder="请输入报名时填写的姓名" maxlength="40">
+                </div>
+
+                <button class="submit-btn" id="btn-query" type="button">查询我的报名状态</button>
+            </div>
+
+            <!-- 查询结果（可多条：同名不同项目 / 队友查询等） -->
+            <div class="results" id="results"></div>
+
+            <div class="foot-note" id="foot-note">
+                数据更新时间：<span id="updated-at">加载中……</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 数据：独立文件，更新只需替换此文件，无需改动本页 -->
+    <script>
+        // ============================================================
+        // 迎新杯报名状态查询（按姓名匹配版，独立页面）
+        // 数据来源：data/xin-ying-cup-status.json（由 generate_excel.py 生成）
+        //
+        // 为什么用“姓名匹配”而不是“姓名+电话后四位哈希”：
+        //   - 本次报名含外国友人（英文全名），英文名的空格/大小写不稳定，
+        //     电话后四位对留学生也未必适用，纯姓名匹配更友好；
+        //   - 数据文件只放【公开字段】：姓名、项目、队名、队友、状态，
+        //     不含电话/QQ/学号，避免隐私泄露；
+        //   - 同名（重名）会返回多条结果，页面逐条展示，并注明“本人/队友”身份。
+        //
+        // 姓名归一化：去掉所有空白、全角转半角、转小写，与后端 normalize_name_key 一致。
+        // ============================================================
+        var DATA_URL = 'data/xin-ying-cup-status.json';
+        var MIN_INTERVAL = 600;   // 简易限流（毫秒）
+
+        var nameInput = document.getElementById('input-name');
+        var resultsEl = document.getElementById('results');
+        var btnEl     = document.getElementById('btn-query');
+        var updatedEl = document.getElementById('updated-at');
+
+        var cacheData = null;
+        var lastClick = 0;
+
+        function getData() {
+            if (cacheData) return Promise.resolve(cacheData);
+            return fetch(DATA_URL, { cache: 'no-store' })
+                .then(function (r) {
+                    if (!r.ok) throw new Error('HTTP ' + r.status);
+                    return r.json();
+                })
+                .then(function (data) { cacheData = data; return data; });
+        }
+
+        function normalizeName(text) {
+            if (!text) return '';
+            // 全角转半角 + 去空白 + 转小写
+            var s = String(text).replace(/[\uFF01-\uFF5E]/g, function (ch) {
+                return String.fromCharCode(ch.charCodeAt(0) - 0xFEE0);
+            }).replace(/\u3000/g, '');
+            s = s.replace(/\s+/g, '');
+            return s.toLowerCase();
+        }
+
+        function escapeHtml(text) {
+            return String(text == null ? '' : text)
+                .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        function row(label, value) {
+            return '<div class="result-row"><span class="k">' + escapeHtml(label) +
+                   '</span><span class="v">' + value + '</span></div>';
+        }
+
+        function clearResults() { resultsEl.innerHTML = ''; }
+
+        function notice(head, bodyHtml) {
+            var el = document.createElement('div');
+            el.className = 'notice';
+            el.innerHTML = '<div class="notice-head">' + escapeHtml(head) + '</div>' + bodyHtml;
+            resultsEl.appendChild(el);
+        }
+
+        function statusBadge(status) {
+            if (status === '已入库') return '<span class="badge ok">已入库</span>';
+            return '<span class="badge pending">未入库</span>';
+        }
+
+        function renderResults(matches, queryName) {
+            clearResults();
+            var multi = matches.length > 1;
+            matches.forEach(function (it, idx) {
+                var el = document.createElement('div');
+                el.className = 'result' + (multi ? ' is-multi' : '');
+                el.style.animationDelay = (idx * 0.06) + 's';
+
+                var roleBadge = '<span class="badge role">' +
+                                (it.role === '队友' ? '队友' : '本人') + '</span>';
+                var teamText = it.team ? escapeHtml(it.team) : '（未填写队名）';
+                var partnerText = it.partner ? escapeHtml(it.partner) : '（无）';
+
+                var headHtml = '查询结果' + (multi ? '（共 ' + matches.length + ' 条）' : '') +
+                               ' · ' + statusBadge(it.status) + ' ' + roleBadge;
+
+                el.innerHTML =
+                    '<div class="result-head">' + headHtml + '</div>' +
+                    row('姓名', escapeHtml(it.name)) +
+                    row('参赛项目', escapeHtml(it.event)) +
+                    row('队名', teamText) +
+                    row('队友', partnerText) +
+                    row('当前状态', statusBadge(it.status));
+
+                resultsEl.appendChild(el);
+            });
+
+            var note = document.createElement('div');
+            note.className = 'notice';
+            note.style.borderLeftColor = '#1a7f37';
+            note.innerHTML =
+                '<div class="notice-head">关于查询结果</div>' +
+                '每条结果对应你在报名表中登记的一支队伍。若你参加了多个项目，' +
+                '或你与同名同学分属不同队伍，会看到多条结果，请对照“项目/队名/队友”确认哪一条是你。<br>' +
+                '状态为<strong>已入库</strong>表示报名表已成功录入系统；' +
+                '若显示<strong>未入库</strong>或查不到，请检查姓名是否与报名表完全一致，' +
+                '或联系 csustbc@foxmail.com 确认。';
+            resultsEl.appendChild(note);
+        }
+
+        function doQuery() {
+            var now = Date.now();
+            if (now - lastClick < MIN_INTERVAL) return;
+            lastClick = now;
+
+            clearResults();
+            nameInput.classList.remove('is-error');
+
+            var raw = nameInput.value.trim();
+            var key = normalizeName(raw);
+
+            if (!key) {
+                nameInput.classList.add('is-error');
+                notice('请先填写姓名',
+                    '姓名请与报名表中填写的<strong>完全一致</strong>，' +
+                    '不要填写网名或昵称；英文姓名可直接输入全名。');
+                nameInput.focus();
+                return;
+            }
+
+            getData().then(function (data) {
+                var items = (data && data.items) || [];
+                var matches = items.filter(function (it) {
+                    return it && it.name_key === key;
+                });
+
+                if (!matches.length) {
+                    notice('未查询到你的报名记录',
+                        '可能的原因：<br>' +
+                        '1. 报名表<strong>尚未收到</strong>，或尚未完成归档；<br>' +
+                        '2. 姓名与报名表不一致（请勿填写网名；英文名请检查拼写）；' +
+                        '若你只报名了双打的<strong>队友</strong>，也可以用你自己的姓名查询。<br>' +
+                        '如有疑问，请联系 csustbc@foxmail.com。');
+                    return;
+                }
+                renderResults(matches, raw);
+            }).catch(function () {
+                notice('数据加载失败', '请检查网络后重试，或稍后再访问本页面。');
+            });
+        }
+
+        btnEl.addEventListener('click', doQuery);
+        nameInput.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter') doQuery();
+        });
+
+        // 显示数据更新时间 + 预取其数据
+        getData().then(function (data) {
+            updatedEl.textContent = (data && data.updated) ? data.updated : '未知';
+        }).catch(function () {
+            updatedEl.textContent = '未知';
+        });
+    </script>
+</body>
+</html>
