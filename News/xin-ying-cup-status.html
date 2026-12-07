@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#287ee3">
-    <title>迎新杯报名查询 · 长理羽协</title>
+    <title id="page-title">迎新杯报名查询 · 长理羽协</title>
     <style>
         @font-face {
             font-family: "MyFont";
@@ -82,6 +82,31 @@
         }
 
         .back-btn:hover { background: rgba(0, 0, 0, 0.55); padding-right: 24px; }
+
+        /* 右上角操作区：语言切换 + 返回 */
+        .topbar-actions {
+            flex: 0 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .lang-btn {
+            flex: 0 0 auto;
+            padding: 8px 14px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.55);
+            cursor: pointer;
+            user-select: none;
+            white-space: nowrap;
+            letter-spacing: 0.04em;
+            transition: background 0.25s ease;
+        }
+
+        .lang-btn:hover { background: rgba(255, 255, 255, 0.32); }
 
         /* ================= 内容区 ================= */
         .panel {
@@ -303,31 +328,34 @@
 <body>
     <div class="container">
         <div class="topbar">
-            <div class="hero-title">长理羽协 · 迎新杯报名查询</div>
-            <div class="back-btn" onclick="window.location.href='news.html'">返回动态 &rarr;</div>
+            <div class="hero-title" data-i18n="heroTitle">长理羽协 · 迎新杯报名查询</div>
+            <div class="topbar-actions">
+                <button class="lang-btn" id="lang-btn" type="button">EN</button>
+                <div class="back-btn" data-i18n="backBtn" onclick="window.location.href='news.html'">返回动态 &rarr;</div>
+            </div>
         </div>
 
         <div class="panel">
             <div class="query-card">
-                <div class="card-lead">
+                <div class="card-lead" data-i18n-html="lead">
                     请输入你的<strong>姓名</strong>查询“迎新杯”报名表的入库状态。<br>
                     支持中文姓名与英文姓名（如 <em>DAHKIDAM NANG BAI</em>），英文不区分大小写与空格。
                 </div>
 
                 <div class="field">
-                    <label for="input-name">姓名</label>
+                    <label for="input-name" data-i18n="nameLabel">姓名</label>
                     <input id="input-name" type="text" inputmode="text"
-                           autocomplete="name" placeholder="请输入报名时填写的姓名" maxlength="40">
+                           autocomplete="name" data-i18n-placeholder="namePlaceholder" placeholder="请输入报名时填写的姓名" maxlength="40">
                 </div>
 
-                <button class="submit-btn" id="btn-query" type="button">查询我的报名状态</button>
+                <button class="submit-btn" id="btn-query" type="button" data-i18n="queryBtn">查询我的报名状态</button>
             </div>
 
             <!-- 查询结果（可多条：同名不同项目 / 队友查询等） -->
             <div class="results" id="results"></div>
 
             <div class="foot-note" id="foot-note">
-                数据更新时间：<span id="updated-at">加载中……</span>
+                <span data-i18n="updatedLabel">数据更新时间：</span><span id="updated-at">加载中……</span>
             </div>
         </div>
     </div>
@@ -354,9 +382,163 @@
         var resultsEl = document.getElementById('results');
         var btnEl     = document.getElementById('btn-query');
         var updatedEl = document.getElementById('updated-at');
+        var langBtn   = document.getElementById('lang-btn');
+        var pageTitle = document.getElementById('page-title');
 
         var cacheData = null;
         var lastClick = 0;
+
+        // ============================================================
+        // 国际化（中 / EN）
+        //   - 静态文案：带 data-i18n / data-i18n-html / data-i18n-placeholder 的元素
+        //   - 动态文案：下方 I18N 字典里以函数形式返回，渲染时按当前语言取用
+        //   - 语言选择记忆在 localStorage；首次访问按浏览器语言自动判断
+        // ============================================================
+        var I18N = {
+            zh: {
+                pageTitle: '迎新杯报名查询 · 长理羽协',
+                heroTitle: '长理羽协 · 迎新杯报名查询',
+                backBtn: '返回动态 →',
+                langBtn: 'EN',
+                lead: '请输入你的<strong>姓名</strong>查询“迎新杯”报名表的入库状态。<br>' +
+                      '支持中文姓名与英文姓名（如 <em>DAHKIDAM NANG BAI</em>），英文不区分大小写与空格。',
+                nameLabel: '姓名',
+                namePlaceholder: '请输入报名时填写的姓名',
+                queryBtn: '查询我的报名状态',
+                updatedLabel: '数据更新时间：',
+                updatedUnknown: '未知',
+                updatedLoading: '加载中……',
+                // 动态文案
+                errEmptyHead: '请先填写姓名',
+                errEmptyBody: '姓名请与报名表中填写的<strong>完全一致</strong>，不要填写网名或昵称；英文姓名可直接输入全名。',
+                noResultHead: '未查询到你的报名记录',
+                noResultBody: '可能的原因：<br>' +
+                              '1. 报名表<strong>尚未收到</strong>，或尚未完成归档；<br>' +
+                              '2. 姓名与报名表不一致（请勿填写网名；英文名请检查拼写）；' +
+                              '若你只报名了双打的<strong>队友</strong>，也可以用你自己的姓名查询。<br>' +
+                              '如有疑问，请联系 csustbc@foxmail.com。',
+                loadFailHead: '数据加载失败',
+                loadFailBody: '请检查网络后重试，或稍后再访问本页面。',
+                headSingle: '查询结果',
+                headMulti: function (n) { return '查询结果（共 ' + n + ' 条）'; },
+                roleSelf: '本人',
+                roleMate: '队友',
+                teamNone: '（未填写队名）',
+                partnerNone: '（无）',
+                keyName: '姓名',
+                keyEvent: '参赛项目',
+                keyTeam: '队名',
+                keyPartner: '队友',
+                keyStatus: '当前状态',
+                aboutHead: '关于查询结果',
+                aboutBody: '每条结果对应你在报名表中登记的一支队伍。若你参加了多个项目，' +
+                           '或你与同名同学分属不同队伍，会看到多条结果，请对照“项目/队名/队友”确认哪一条是你。<br>' +
+                           '状态为<strong>已入库</strong>表示报名表已成功录入系统；' +
+                           '若显示<strong>未入库</strong>或查不到，请检查姓名是否与报名表完全一致，' +
+                           '或联系 csustbc@foxmail.com 确认。',
+                statusOk: '已入库',
+                statusPending: '未入库'
+            },
+            en: {
+                pageTitle: 'Xin Ying Cup Registration Status · CSUST BC',
+                heroTitle: 'CSUST BC · Xin Ying Cup Registration Lookup',
+                backBtn: 'Back →',
+                langBtn: '中',
+                lead: 'Enter your <strong>name</strong> to check whether your ' +
+                      '“Xin Ying Cup” registration has been received.<br>' +
+                      'Chinese and English names are both supported (e.g. <em>DAHKIDAM NANG BAI</em>); ' +
+                      'English input is case- and space-insensitive.',
+                nameLabel: 'Name',
+                namePlaceholder: 'Name as written on your registration form',
+                queryBtn: 'Check My Status',
+                updatedLabel: 'Last updated: ',
+                updatedUnknown: 'Unknown',
+                updatedLoading: 'Loading…',
+                errEmptyHead: 'Please enter your name',
+                errEmptyBody: 'The name must <strong>exactly match</strong> your registration form. ' +
+                              'Do not use a nickname. For English names you may type the full name.',
+                noResultHead: 'No registration record found',
+                noResultBody: 'Possible reasons:<br>' +
+                              '1. Your form has <strong>not been received</strong> yet, or not yet processed;<br>' +
+                              '2. The name does not match the form (no nicknames; check English spelling). ' +
+                              'If you registered as a <strong>teammate</strong> in doubles, you can also search by your own name.<br>' +
+                              'If you have questions, contact csustbc@foxmail.com.',
+                loadFailHead: 'Failed to load data',
+                loadFailBody: 'Please check your network and try again later.',
+                headSingle: 'Result',
+                headMulti: function (n) { return 'Results (' + n + ' in total)'; },
+                roleSelf: 'Self',
+                roleMate: 'Teammate',
+                teamNone: '(No team name)',
+                partnerNone: '(None)',
+                keyName: 'Name',
+                keyEvent: 'Event',
+                keyTeam: 'Team',
+                keyPartner: 'Teammate',
+                keyStatus: 'Status',
+                aboutHead: 'About the results',
+                aboutBody: 'Each result corresponds to a team registered under your name. If you entered multiple events, ' +
+                           'or share your name with someone in a different team, you may see several results — ' +
+                           'match on Event / Team / Teammate to identify yours.<br>' +
+                           'Status <strong>Received</strong> means your form has been successfully recorded; ' +
+                           'if it shows <strong>Not received</strong> or nothing is found, check that your name matches the form ' +
+                           'or contact csustbc@foxmail.com.',
+                statusOk: 'Received',
+                statusPending: 'Not received'
+            }
+        };
+
+        var LANG_KEY = 'xyc_status_lang';
+        var currentLang = 'zh';
+
+        function t() { return I18N[currentLang]; }
+
+        function detectLang() {
+            var saved = null;
+            try { saved = localStorage.getItem(LANG_KEY); } catch (e) {}
+            if (saved === 'zh' || saved === 'en') return saved;
+            var nav = (navigator.language || navigator.userLanguage || 'zh').toLowerCase();
+            return nav.indexOf('zh') === 0 ? 'zh' : 'en';
+        }
+
+        function applyStaticI18n() {
+            var dict = t();
+            // 文本
+            document.querySelectorAll('[data-i18n]').forEach(function (el) {
+                var key = el.getAttribute('data-i18n');
+                if (dict[key] != null) el.textContent = dict[key];
+            });
+            // HTML（含 <strong>/<em>）
+            document.querySelectorAll('[data-i18n-html]').forEach(function (el) {
+                var key = el.getAttribute('data-i18n-html');
+                if (dict[key] != null) el.innerHTML = dict[key];
+            });
+            // 输入框 placeholder
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) {
+                var key = el.getAttribute('data-i18n-placeholder');
+                if (dict[key] != null) el.setAttribute('placeholder', dict[key]);
+            });
+            // 页面标题 / html lang
+            pageTitle.textContent = dict.pageTitle;
+            document.documentElement.lang = (currentLang === 'zh') ? 'zh-CN' : 'en';
+            // 语言按钮文字：中文界面显示“EN”（点击去英文），英文界面显示“中”（点击回中文）
+            langBtn.textContent = dict.langBtn;
+        }
+
+        function switchLang(lang) {
+            currentLang = (lang === 'en') ? 'en' : 'zh';
+            try { localStorage.setItem(LANG_KEY, currentLang); } catch (e) {}
+            applyStaticI18n();
+            // 若有已展示的查询结果，按新语言重绘
+            if (lastRendered) {
+                renderResults(lastRendered.matches, lastRendered.raw);
+            } else {
+                clearResults();
+            }
+        }
+
+        // 用于切换语言后重绘上一次的结果
+        var lastRendered = null;
 
         function getData() {
             if (cacheData) return Promise.resolve(cacheData);
@@ -389,7 +571,7 @@
                    '</span><span class="v">' + value + '</span></div>';
         }
 
-        function clearResults() { resultsEl.innerHTML = ''; }
+        function clearResults() { resultsEl.innerHTML = ''; lastRendered = null; }
 
         function notice(head, bodyHtml) {
             var el = document.createElement('div');
@@ -399,12 +581,17 @@
         }
 
         function statusBadge(status) {
-            if (status === '已入库') return '<span class="badge ok">已入库</span>';
-            return '<span class="badge pending">未入库</span>';
+            // 数据里的状态是中文“已入库/未入库”，按当前语言显示
+            if (status === '已入库') {
+                return '<span class="badge ok">' + escapeHtml(t().statusOk) + '</span>';
+            }
+            return '<span class="badge pending">' + escapeHtml(t().statusPending) + '</span>';
         }
 
         function renderResults(matches, queryName) {
+            lastRendered = { matches: matches, raw: queryName };
             clearResults();
+            var d = t();
             var multi = matches.length > 1;
             matches.forEach(function (it, idx) {
                 var el = document.createElement('div');
@@ -412,20 +599,21 @@
                 el.style.animationDelay = (idx * 0.06) + 's';
 
                 var roleBadge = '<span class="badge role">' +
-                                (it.role === '队友' ? '队友' : '本人') + '</span>';
-                var teamText = it.team ? escapeHtml(it.team) : '（未填写队名）';
-                var partnerText = it.partner ? escapeHtml(it.partner) : '（无）';
+                                (it.role === '队友' ? escapeHtml(d.roleMate) : escapeHtml(d.roleSelf)) +
+                                '</span>';
+                var teamText = it.team ? escapeHtml(it.team) : escapeHtml(d.teamNone);
+                var partnerText = it.partner ? escapeHtml(it.partner) : escapeHtml(d.partnerNone);
 
-                var headHtml = '查询结果' + (multi ? '（共 ' + matches.length + ' 条）' : '') +
-                               ' · ' + statusBadge(it.status) + ' ' + roleBadge;
+                var headText = multi ? d.headMulti(matches.length) : d.headSingle;
+                var headHtml = escapeHtml(headText) + ' · ' + statusBadge(it.status) + ' ' + roleBadge;
 
                 el.innerHTML =
                     '<div class="result-head">' + headHtml + '</div>' +
-                    row('姓名', escapeHtml(it.name)) +
-                    row('参赛项目', escapeHtml(it.event)) +
-                    row('队名', teamText) +
-                    row('队友', partnerText) +
-                    row('当前状态', statusBadge(it.status));
+                    row(d.keyName, escapeHtml(it.name)) +
+                    row(d.keyEvent, escapeHtml(it.event)) +
+                    row(d.keyTeam, teamText) +
+                    row(d.keyPartner, partnerText) +
+                    row(d.keyStatus, statusBadge(it.status));
 
                 resultsEl.appendChild(el);
             });
@@ -434,12 +622,8 @@
             note.className = 'notice';
             note.style.borderLeftColor = '#1a7f37';
             note.innerHTML =
-                '<div class="notice-head">关于查询结果</div>' +
-                '每条结果对应你在报名表中登记的一支队伍。若你参加了多个项目，' +
-                '或你与同名同学分属不同队伍，会看到多条结果，请对照“项目/队名/队友”确认哪一条是你。<br>' +
-                '状态为<strong>已入库</strong>表示报名表已成功录入系统；' +
-                '若显示<strong>未入库</strong>或查不到，请检查姓名是否与报名表完全一致，' +
-                '或联系 csustbc@foxmail.com 确认。';
+                '<div class="notice-head">' + escapeHtml(d.aboutHead) + '</div>' +
+                d.aboutBody;
             resultsEl.appendChild(note);
         }
 
@@ -456,9 +640,7 @@
 
             if (!key) {
                 nameInput.classList.add('is-error');
-                notice('请先填写姓名',
-                    '姓名请与报名表中填写的<strong>完全一致</strong>，' +
-                    '不要填写网名或昵称；英文姓名可直接输入全名。');
+                notice(t().errEmptyHead, t().errEmptyBody);
                 nameInput.focus();
                 return;
             }
@@ -470,17 +652,12 @@
                 });
 
                 if (!matches.length) {
-                    notice('未查询到你的报名记录',
-                        '可能的原因：<br>' +
-                        '1. 报名表<strong>尚未收到</strong>，或尚未完成归档；<br>' +
-                        '2. 姓名与报名表不一致（请勿填写网名；英文名请检查拼写）；' +
-                        '若你只报名了双打的<strong>队友</strong>，也可以用你自己的姓名查询。<br>' +
-                        '如有疑问，请联系 csustbc@foxmail.com。');
+                    notice(t().noResultHead, t().noResultBody);
                     return;
                 }
                 renderResults(matches, raw);
             }).catch(function () {
-                notice('数据加载失败', '请检查网络后重试，或稍后再访问本页面。');
+                notice(t().loadFailHead, t().loadFailBody);
             });
         }
 
@@ -489,11 +666,20 @@
             if (e.key === 'Enter') doQuery();
         });
 
+        // 语言切换按钮：在 中 / EN 之间切换
+        langBtn.addEventListener('click', function () {
+            switchLang(currentLang === 'zh' ? 'en' : 'zh');
+        });
+
+        // 初始化语言（记忆优先，其次浏览器语言）并应用静态文案
+        currentLang = detectLang();
+        applyStaticI18n();
+
         // 显示数据更新时间 + 预取其数据
         getData().then(function (data) {
-            updatedEl.textContent = (data && data.updated) ? data.updated : '未知';
+            updatedEl.textContent = (data && data.updated) ? data.updated : t().updatedUnknown;
         }).catch(function () {
-            updatedEl.textContent = '未知';
+            updatedEl.textContent = t().updatedUnknown;
         });
     </script>
 </body>
