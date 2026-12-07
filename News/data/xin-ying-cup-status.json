@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07 12:30",
+  "updated": "2026-12-07 19:50",
   "events": [
     "男单",
     "男双",
@@ -8,6 +8,33 @@
     "未指定项目"
   ],
   "items": [
+    {
+      "name": "何静",
+      "name_key": "何静",
+      "role": "队友",
+      "event": "女双",
+      "team": "",
+      "partner": "刘一鸣",
+      "status": "已入库"
+    },
+    {
+      "name": "何静",
+      "name_key": "何静",
+      "role": "队友",
+      "event": "女双",
+      "team": "我偷后场很队",
+      "partner": "胡霞",
+      "status": "已入库"
+    },
+    {
+      "name": "刘一鸣",
+      "name_key": "刘一鸣",
+      "role": "本人",
+      "event": "女双",
+      "team": "",
+      "partner": "何静",
+      "status": "已入库"
+    },
     {
       "name": "刘淑灿",
       "name_key": "刘淑灿",
@@ -108,6 +135,15 @@
       "status": "已入库"
     },
     {
+      "name": "程美霞",
+      "name_key": "程美霞",
+      "role": "队友",
+      "event": "女双",
+      "team": "你说的都队",
+      "partner": "陈慧琳",
+      "status": "已入库"
+    },
+    {
       "name": "罗伊涵",
       "name_key": "罗伊涵",
       "role": "队友",
@@ -135,12 +171,48 @@
       "status": "已入库"
     },
     {
+      "name": "胡霞",
+      "name_key": "胡霞",
+      "role": "本人",
+      "event": "女双",
+      "team": "我偷后场很队",
+      "partner": "何静",
+      "status": "已入库"
+    },
+    {
       "name": "袁语晗",
       "name_key": "袁语晗",
       "role": "队友",
       "event": "女双",
       "team": "什么都队",
       "partner": "周慧婷",
+      "status": "已入库"
+    },
+    {
+      "name": "邓贺兰",
+      "name_key": "邓贺兰",
+      "role": "本人",
+      "event": "女双",
+      "team": "进城办大事队",
+      "partner": "陈程",
+      "status": "已入库"
+    },
+    {
+      "name": "陈慧琳",
+      "name_key": "陈慧琳",
+      "role": "本人",
+      "event": "女双",
+      "team": "你说的都队",
+      "partner": "程美霞",
+      "status": "已入库"
+    },
+    {
+      "name": "陈程",
+      "name_key": "陈程",
+      "role": "队友",
+      "event": "女双",
+      "team": "进城办大事队",
+      "partner": "邓贺兰",
       "status": "已入库"
     },
     {
@@ -177,6 +249,33 @@
       "event": "女双",
       "team": "原本没想降维打击队",
       "partner": "黄欣宜",
+      "status": "已入库"
+    },
+    {
+      "name": "周婉杰",
+      "name_key": "周婉杰",
+      "role": "队友",
+      "event": "未指定项目",
+      "team": "",
+      "partner": "廖佳妮",
+      "status": "已入库"
+    },
+    {
+      "name": "廖佳妮",
+      "name_key": "廖佳妮",
+      "role": "本人",
+      "event": "未指定项目",
+      "team": "",
+      "partner": "周婉杰",
+      "status": "已入库"
+    },
+    {
+      "name": "CHOWDHURY MD SULTANUL AREFIN",
+      "name_key": "chowdhurymdsultanularefin",
+      "role": "本人",
+      "event": "混双",
+      "team": "CUTE",
+      "partner": "张郅禛",
       "status": "已入库"
     },
     {
@@ -243,6 +342,15 @@
       "status": "已入库"
     },
     {
+      "name": "孙小碟",
+      "name_key": "孙小碟",
+      "role": "队友",
+      "event": "混双",
+      "team": "与你作队",
+      "partner": "李宣进",
+      "status": "已入库"
+    },
+    {
       "name": "张子俊",
       "name_key": "张子俊",
       "role": "队友",
@@ -270,6 +378,15 @@
       "status": "已入库"
     },
     {
+      "name": "张郅禛",
+      "name_key": "张郅禛",
+      "role": "队友",
+      "event": "混双",
+      "team": "CUTE",
+      "partner": "CHOWDHURY MD SULTANUL AREFIN",
+      "status": "已入库"
+    },
+    {
       "name": "张馨月",
       "name_key": "张馨月",
       "role": "本人",
@@ -294,6 +411,15 @@
       "event": "混双",
       "team": "你说的不（队）",
       "partner": "张馨月",
+      "status": "已入库"
+    },
+    {
+      "name": "李宣进",
+      "name_key": "李宣进",
+      "role": "本人",
+      "event": "混双",
+      "team": "与你作队",
+      "partner": "孙小碟",
       "status": "已入库"
     },
     {
@@ -567,6 +693,15 @@
       "status": "已入库"
     },
     {
+      "name": "汤家望",
+      "name_key": "汤家望",
+      "role": "本人",
+      "event": "男单",
+      "team": "",
+      "partner": "",
+      "status": "已入库"
+    },
+    {
       "name": "潘俊宇",
       "name_key": "潘俊宇",
       "role": "本人",
@@ -596,6 +731,15 @@
     {
       "name": "蔡棋福",
       "name_key": "蔡棋福",
+      "role": "本人",
+      "event": "男单",
+      "team": "",
+      "partner": "",
+      "status": "已入库"
+    },
+    {
+      "name": "袁浩翔",
+      "name_key": "袁浩翔",
       "role": "本人",
       "event": "男单",
       "team": "",
@@ -657,12 +801,30 @@
       "status": "已入库"
     },
     {
+      "name": "ABUL AHSAN AKASH",
+      "name_key": "abulahsanakash",
+      "role": "队友",
+      "event": "男双",
+      "team": "AYRA",
+      "partner": "RAHUL ATIK HASSAN",
+      "status": "已入库"
+    },
+    {
       "name": "ALA UDDIN",
       "name_key": "alauddin",
       "role": "本人",
       "event": "男双",
       "team": "BD Squad",
       "partner": "SHAKIB SALMAN FARSI",
+      "status": "已入库"
+    },
+    {
+      "name": "BRADLEY POWELL CENDANA",
+      "name_key": "bradleypowellcendana",
+      "role": "本人",
+      "event": "男双",
+      "team": "The siswantoes",
+      "partner": "RAZAN DHAWY ATMAJA",
       "status": "已入库"
     },
     {
@@ -675,12 +837,66 @@
       "status": "已入库"
     },
     {
+      "name": "MARK PARTHO MANDES",
+      "name_key": "markparthomandes",
+      "role": "本人",
+      "event": "男双",
+      "team": "Double M",
+      "partner": "MOON MD AHASANUL HASAN",
+      "status": "已入库"
+    },
+    {
+      "name": "MOON MD AHASANUL HASAN",
+      "name_key": "moonmdahasanulhasan",
+      "role": "队友",
+      "event": "男双",
+      "team": "Double M",
+      "partner": "MARK PARTHO MANDES",
+      "status": "已入库"
+    },
+    {
       "name": "PAYARA SHAH MD HASNINE",
       "name_key": "payarashahmdhasnine",
       "role": "本人",
       "event": "男双",
       "team": "Raven",
       "partner": "RIFAT MAHMUDUL ISLAM",
+      "status": "已入库"
+    },
+    {
+      "name": "RAHIM MD ABDUR",
+      "name_key": "rahimmdabdur",
+      "role": "本人",
+      "event": "男双",
+      "team": "Paradox",
+      "partner": "RAHMAN MD MAHBUBUR",
+      "status": "已入库"
+    },
+    {
+      "name": "RAHMAN MD MAHBUBUR",
+      "name_key": "rahmanmdmahbubur",
+      "role": "队友",
+      "event": "男双",
+      "team": "Paradox",
+      "partner": "RAHIM MD ABDUR",
+      "status": "已入库"
+    },
+    {
+      "name": "RAHUL ATIK HASSAN",
+      "name_key": "rahulatikhassan",
+      "role": "本人",
+      "event": "男双",
+      "team": "AYRA",
+      "partner": "ABUL AHSAN AKASH",
+      "status": "已入库"
+    },
+    {
+      "name": "RAZAN DHAWY ATMAJA",
+      "name_key": "razandhawyatmaja",
+      "role": "队友",
+      "event": "男双",
+      "team": "The siswantoes",
+      "partner": "BRADLEY POWELL CENDANA",
       "status": "已入库"
     },
     {
@@ -762,6 +978,15 @@
       "event": "男双",
       "team": "宝宝队",
       "partner": "李一昆",
+      "status": "已入库"
+    },
+    {
+      "name": "周岳儒",
+      "name_key": "周岳儒",
+      "role": "队友",
+      "event": "男双",
+      "team": "npc",
+      "partner": "赵加元",
       "status": "已入库"
     },
     {
@@ -857,6 +1082,15 @@
     {
       "name": "李佳瀚",
       "name_key": "李佳瀚",
+      "role": "队友",
+      "event": "男双",
+      "team": "二分收工",
+      "partner": "雍其祺",
+      "status": "已入库"
+    },
+    {
+      "name": "李佳翰",
+      "name_key": "李佳翰",
       "role": "队友",
       "event": "男双",
       "team": "二分收工",
@@ -972,6 +1206,15 @@
       "status": "已入库"
     },
     {
+      "name": "胡涛",
+      "name_key": "胡涛",
+      "role": "队友",
+      "event": "男双",
+      "team": "杀球再快也杀不进她心里对不队",
+      "partner": "陈翔宇",
+      "status": "已入库"
+    },
+    {
       "name": "詹镕城",
       "name_key": "詹镕城",
       "role": "本人",
@@ -990,6 +1233,15 @@
       "status": "已入库"
     },
     {
+      "name": "赵加元",
+      "name_key": "赵加元",
+      "role": "本人",
+      "event": "男双",
+      "team": "npc",
+      "partner": "周岳儒",
+      "status": "已入库"
+    },
+    {
       "name": "郑雨京",
       "name_key": "郑雨京",
       "role": "队友",
@@ -999,12 +1251,21 @@
       "status": "已入库"
     },
     {
-      "name": "陈奇为",
-      "name_key": "陈奇为",
-      "role": "队友",
+      "name": "陈翔宇",
+      "name_key": "陈翔宇",
+      "role": "本人",
       "event": "男双",
-      "team": "豆皮",
-      "partner": "高艺林",
+      "team": "杀球再快也杀不进她心里对不队",
+      "partner": "胡涛",
+      "status": "已入库"
+    },
+    {
+      "name": "雍其祺",
+      "name_key": "雍其祺",
+      "role": "本人",
+      "event": "男双",
+      "team": "二分收工",
+      "partner": "李佳翰",
       "status": "已入库"
     },
     {
@@ -1032,15 +1293,6 @@
       "event": "男双",
       "team": "旺旺队",
       "partner": "焦泓巾",
-      "status": "已入库"
-    },
-    {
-      "name": "高艺林",
-      "name_key": "高艺林",
-      "role": "本人",
-      "event": "男双",
-      "team": "豆皮",
-      "partner": "陈奇为",
       "status": "已入库"
     },
     {
