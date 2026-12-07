@@ -27,6 +27,15 @@
       "status": "已入库"
     },
     {
+      "name": "卢文婧",
+      "name_key": "卢文婧",
+      "role": "队友",
+      "event": "女双",
+      "team": "偷后场不队",
+      "partner": "容嘉镁",
+      "status": "已入库"
+    },
+    {
       "name": "周慧婷",
       "name_key": "周慧婷",
       "role": "本人",
@@ -42,6 +51,15 @@
       "event": "女双",
       "team": "承羽队",
       "partner": "聂亚菲",
+      "status": "已入库"
+    },
+    {
+      "name": "容嘉镁",
+      "name_key": "容嘉镁",
+      "role": "本人",
+      "event": "女双",
+      "team": "偷后场不队",
+      "partner": "卢文婧",
       "status": "已入库"
     },
     {
