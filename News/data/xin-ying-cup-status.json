@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07 19:50",
+  "updated": "2026-12-07 20:01",
   "events": [
     "男单",
     "男双",
@@ -24,6 +24,15 @@
       "event": "女双",
       "team": "我偷后场很队",
       "partner": "胡霞",
+      "status": "已入库"
+    },
+    {
+      "name": "凌雨欣",
+      "name_key": "凌雨欣",
+      "role": "队友",
+      "event": "女双",
+      "team": "",
+      "partner": "林可馨",
       "status": "已入库"
     },
     {
@@ -126,6 +135,15 @@
       "status": "已入库"
     },
     {
+      "name": "林可馨",
+      "name_key": "林可馨",
+      "role": "本人",
+      "event": "女双",
+      "team": "",
+      "partner": "凌雨欣",
+      "status": "已入库"
+    },
+    {
       "name": "梁瑶",
       "name_key": "梁瑶",
       "role": "队友",
@@ -180,12 +198,30 @@
       "status": "已入库"
     },
     {
+      "name": "葛亦欣",
+      "name_key": "葛亦欣",
+      "role": "队友",
+      "event": "女双",
+      "team": "嘎哒嘎哒队",
+      "partner": "谢惜楼",
+      "status": "已入库"
+    },
+    {
       "name": "袁语晗",
       "name_key": "袁语晗",
       "role": "队友",
       "event": "女双",
       "team": "什么都队",
       "partner": "周慧婷",
+      "status": "已入库"
+    },
+    {
+      "name": "谢惜楼",
+      "name_key": "谢惜楼",
+      "role": "本人",
+      "event": "女双",
+      "team": "嘎哒嘎哒队",
+      "partner": "葛亦欣",
       "status": "已入库"
     },
     {
@@ -312,6 +348,15 @@
       "event": "混双",
       "team": "铁锅炖羽毛",
       "partner": "张子俊",
+      "status": "已入库"
+    },
+    {
+      "name": "何佳明",
+      "name_key": "何佳明",
+      "role": "本人",
+      "event": "混双",
+      "team": "德育分队",
+      "partner": "覃彦",
       "status": "已入库"
     },
     {
@@ -504,6 +549,15 @@
       "status": "已入库"
     },
     {
+      "name": "覃彦",
+      "name_key": "覃彦",
+      "role": "队友",
+      "event": "混双",
+      "team": "德育分队",
+      "partner": "何佳明",
+      "status": "已入库"
+    },
+    {
       "name": "赵忠祥",
       "name_key": "赵忠祥",
       "role": "本人",
@@ -567,6 +621,15 @@
       "status": "已入库"
     },
     {
+      "name": "刘家为",
+      "name_key": "刘家为",
+      "role": "本人",
+      "event": "男单",
+      "team": "nothing",
+      "partner": "",
+      "status": "已入库"
+    },
+    {
       "name": "刘幸",
       "name_key": "刘幸",
       "role": "本人",
@@ -623,6 +686,15 @@
     {
       "name": "张昊",
       "name_key": "张昊",
+      "role": "本人",
+      "event": "男单",
+      "team": "",
+      "partner": "",
+      "status": "已入库"
+    },
+    {
+      "name": "张鹏辉",
+      "name_key": "张鹏辉",
       "role": "本人",
       "event": "男单",
       "team": "",
@@ -713,6 +785,15 @@
     {
       "name": "王子威",
       "name_key": "王子威",
+      "role": "本人",
+      "event": "男单",
+      "team": "",
+      "partner": "",
+      "status": "已入库"
+    },
+    {
+      "name": "肖枫琰",
+      "name_key": "肖枫琰",
       "role": "本人",
       "event": "男单",
       "team": "",
@@ -945,6 +1026,15 @@
       "status": "已入库"
     },
     {
+      "name": "何健",
+      "name_key": "何健",
+      "role": "队友",
+      "event": "男双",
+      "team": "最奶的龙",
+      "partner": "程志豪",
+      "status": "已入库"
+    },
+    {
       "name": "何晨",
       "name_key": "何晨",
       "role": "本人",
@@ -1041,6 +1131,15 @@
       "event": "男双",
       "team": "我们是小猫对不队",
       "partner": "张家梓",
+      "status": "已入库"
+    },
+    {
+      "name": "徐浩洋",
+      "name_key": "徐浩洋",
+      "role": "本人",
+      "event": "男双",
+      "team": "小黄鸭",
+      "partner": "龙腾翼",
       "status": "已入库"
     },
     {
@@ -1161,6 +1260,15 @@
       "status": "已入库"
     },
     {
+      "name": "王恩博",
+      "name_key": "王恩博",
+      "role": "本人",
+      "event": "男双",
+      "team": "别和我作队",
+      "partner": "谢静远",
+      "status": "已入库"
+    },
+    {
       "name": "王政涛",
       "name_key": "王政涛",
       "role": "本人",
@@ -1185,6 +1293,15 @@
       "event": "男双",
       "team": "酱香饼",
       "partner": "张剑锋",
+      "status": "已入库"
+    },
+    {
+      "name": "程志豪",
+      "name_key": "程志豪",
+      "role": "本人",
+      "event": "男双",
+      "team": "最奶的龙",
+      "partner": "何健",
       "status": "已入库"
     },
     {
@@ -1224,6 +1341,15 @@
       "status": "已入库"
     },
     {
+      "name": "谢静远",
+      "name_key": "谢静远",
+      "role": "队友",
+      "event": "男双",
+      "team": "别和我作队",
+      "partner": "王恩博",
+      "status": "已入库"
+    },
+    {
       "name": "贺赫",
       "name_key": "贺赫",
       "role": "队友",
@@ -1248,6 +1374,15 @@
       "event": "男双",
       "team": "帅到你是我们不队",
       "partner": "刘得时",
+      "status": "已入库"
+    },
+    {
+      "name": "陈奇为",
+      "name_key": "陈奇为",
+      "role": "队友",
+      "event": "男双",
+      "team": "豆皮",
+      "partner": "高艺林",
       "status": "已入库"
     },
     {
@@ -1296,12 +1431,30 @@
       "status": "已入库"
     },
     {
+      "name": "高艺林",
+      "name_key": "高艺林",
+      "role": "本人",
+      "event": "男双",
+      "team": "豆皮",
+      "partner": "陈奇为",
+      "status": "已入库"
+    },
+    {
       "name": "黄运阳",
       "name_key": "黄运阳",
       "role": "队友",
       "event": "男双",
       "team": "材料双子星",
       "partner": "李光洋",
+      "status": "已入库"
+    },
+    {
+      "name": "龙腾翼",
+      "name_key": "龙腾翼",
+      "role": "队友",
+      "event": "男双",
+      "team": "小黄鸭",
+      "partner": "徐浩洋",
       "status": "已入库"
     }
   ]
