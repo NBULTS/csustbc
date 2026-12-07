@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07 20:20",
+  "updated": "2026-12-07 23:21",
   "events": [
     "男单",
     "男双",
@@ -303,6 +303,15 @@
       "event": "女双",
       "team": "原本没想降维打击队",
       "partner": "黄欣宜",
+      "status": "已入库"
+    },
+    {
+      "name": "张子轩",
+      "name_key": "张子轩",
+      "role": "本人",
+      "event": "未指定项目",
+      "team": "",
+      "partner": "",
       "status": "已入库"
     },
     {
@@ -621,6 +630,15 @@
       "status": "已入库"
     },
     {
+      "name": "兰祺烨",
+      "name_key": "兰祺烨",
+      "role": "本人",
+      "event": "男单",
+      "team": "",
+      "partner": "",
+      "status": "已入库"
+    },
+    {
       "name": "刘家为",
       "name_key": "刘家为",
       "role": "本人",
@@ -632,6 +650,15 @@
     {
       "name": "刘幸",
       "name_key": "刘幸",
+      "role": "本人",
+      "event": "男单",
+      "team": "",
+      "partner": "",
+      "status": "已入库"
+    },
+    {
+      "name": "刘运筹",
+      "name_key": "刘运筹",
       "role": "本人",
       "event": "男单",
       "team": "",
@@ -722,6 +749,15 @@
     {
       "name": "曾洪涛",
       "name_key": "曾洪涛",
+      "role": "本人",
+      "event": "男单",
+      "team": "",
+      "partner": "",
+      "status": "已入库"
+    },
+    {
+      "name": "曾罡",
+      "name_key": "曾罡",
       "role": "本人",
       "event": "男单",
       "team": "",
@@ -837,6 +873,15 @@
       "status": "已入库"
     },
     {
+      "name": "赵怡珉",
+      "name_key": "赵怡珉",
+      "role": "本人",
+      "event": "男单",
+      "team": "",
+      "partner": "",
+      "status": "已入库"
+    },
+    {
       "name": "赵振宇",
       "name_key": "赵振宇",
       "role": "本人",
@@ -851,6 +896,15 @@
       "role": "本人",
       "event": "男单",
       "team": "个人",
+      "partner": "",
+      "status": "已入库"
+    },
+    {
+      "name": "钟含威",
+      "name_key": "钟含威",
+      "role": "本人",
+      "event": "男单",
+      "team": "",
       "partner": "",
       "status": "已入库"
     },
@@ -875,6 +929,24 @@
     {
       "name": "陈润家",
       "name_key": "陈润家",
+      "role": "本人",
+      "event": "男单",
+      "team": "",
+      "partner": "",
+      "status": "已入库"
+    },
+    {
+      "name": "雷紫波",
+      "name_key": "雷紫波",
+      "role": "本人",
+      "event": "男单",
+      "team": "",
+      "partner": "",
+      "status": "已入库"
+    },
+    {
+      "name": "高嘉远",
+      "name_key": "高嘉远",
       "role": "本人",
       "event": "男单",
       "team": "",
@@ -1017,6 +1089,15 @@
       "status": "已入库"
     },
     {
+      "name": "万其龙",
+      "name_key": "万其龙",
+      "role": "本人",
+      "event": "男双",
+      "team": "",
+      "partner": "彭佳豪",
+      "status": "已入库"
+    },
+    {
       "name": "于明博",
       "name_key": "于明博",
       "role": "本人",
@@ -1143,6 +1224,15 @@
       "status": "已入库"
     },
     {
+      "name": "彭佳豪",
+      "name_key": "彭佳豪",
+      "role": "队友",
+      "event": "男双",
+      "team": "",
+      "partner": "万其龙",
+      "status": "已入库"
+    },
+    {
       "name": "徐浩洋",
       "name_key": "徐浩洋",
       "role": "本人",
@@ -1206,6 +1296,15 @@
       "status": "已入库"
     },
     {
+      "name": "李兴昌",
+      "name_key": "李兴昌",
+      "role": "本人",
+      "event": "男双",
+      "team": "厚李谢",
+      "partner": "谢英凯",
+      "status": "已入库"
+    },
+    {
       "name": "李湘凯",
       "name_key": "李湘凯",
       "role": "本人",
@@ -1248,6 +1347,15 @@
       "event": "男双",
       "team": "",
       "partner": "肖子瑶",
+      "status": "已入库"
+    },
+    {
+      "name": "潘麒聪",
+      "name_key": "潘麒聪",
+      "role": "队友",
+      "event": "男双",
+      "team": "",
+      "partner": "蒋靖轩",
       "status": "已入库"
     },
     {
@@ -1332,12 +1440,30 @@
       "status": "已入库"
     },
     {
+      "name": "蒋靖轩",
+      "name_key": "蒋靖轩",
+      "role": "本人",
+      "event": "男双",
+      "team": "",
+      "partner": "潘麒聪",
+      "status": "已入库"
+    },
+    {
       "name": "詹镕城",
       "name_key": "詹镕城",
       "role": "本人",
       "event": "男双",
       "team": "脚步松散反应迟钝队",
       "partner": "冯小龙",
+      "status": "已入库"
+    },
+    {
+      "name": "谢英凯",
+      "name_key": "谢英凯",
+      "role": "队友",
+      "event": "男双",
+      "team": "厚李谢",
+      "partner": "李兴昌",
       "status": "已入库"
     },
     {
