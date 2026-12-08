@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08 19:47:57",
+  "updated": "2026-12-08 21:16:22",
   "events": [
     "男单",
     "男双",
@@ -188,6 +188,15 @@
       "status": "已入库"
     },
     {
+      "name": "李沐涵",
+      "name_key": "李沐涵",
+      "role": "队友",
+      "event": "女双",
+      "team": "不被0封就满意队",
+      "partner": "邱一航",
+      "status": "已入库"
+    },
+    {
       "name": "李羽轩",
       "name_key": "李羽轩",
       "role": "本人",
@@ -347,6 +356,15 @@
       "event": "女双",
       "team": "巴啦啦小魔仙队",
       "partner": "薄莉荟",
+      "status": "已入库"
+    },
+    {
+      "name": "邱一航",
+      "name_key": "邱一航",
+      "role": "本人",
+      "event": "女双",
+      "team": "不被0封就满意队",
+      "partner": "李沐涵",
       "status": "已入库"
     },
     {
@@ -593,6 +611,15 @@
       "status": "已入库"
     },
     {
+      "name": "张波",
+      "name_key": "张波",
+      "role": "本人",
+      "event": "混双",
+      "team": "芋园波波队",
+      "partner": "陈园园",
+      "status": "已入库"
+    },
+    {
       "name": "张郅禛",
       "name_key": "张郅禛",
       "role": "队友",
@@ -626,6 +653,15 @@
       "event": "混双",
       "team": "",
       "partner": "杨斌杰",
+      "status": "已入库"
+    },
+    {
+      "name": "李佳余",
+      "name_key": "李佳余",
+      "role": "本人",
+      "event": "混双",
+      "team": "",
+      "partner": "王畅",
       "status": "已入库"
     },
     {
@@ -689,6 +725,15 @@
       "event": "混双",
       "team": "常乐组合",
       "partner": "黄乐",
+      "status": "已入库"
+    },
+    {
+      "name": "王畅",
+      "name_key": "王畅",
+      "role": "队友",
+      "event": "混双",
+      "team": "",
+      "partner": "李佳余",
       "status": "已入库"
     },
     {
@@ -788,6 +833,15 @@
       "event": "混双",
       "team": "所向披靡队",
       "partner": "李江浩",
+      "status": "已入库"
+    },
+    {
+      "name": "陈园园",
+      "name_key": "陈园园",
+      "role": "队友",
+      "event": "混双",
+      "team": "芋园波波队",
+      "partner": "张波",
       "status": "已入库"
     },
     {
@@ -980,6 +1034,15 @@
       "status": "已入库"
     },
     {
+      "name": "张坤",
+      "name_key": "张坤",
+      "role": "本人",
+      "event": "男单",
+      "team": "",
+      "partner": "",
+      "status": "已入库"
+    },
+    {
       "name": "张学东",
       "name_key": "张学东",
       "role": "本人",
@@ -1012,6 +1075,24 @@
       "role": "本人",
       "event": "男单",
       "team": "z",
+      "partner": "",
+      "status": "已入库"
+    },
+    {
+      "name": "张洪海",
+      "name_key": "张洪海",
+      "role": "本人",
+      "event": "男单",
+      "team": "",
+      "partner": "",
+      "status": "已入库"
+    },
+    {
+      "name": "张赛权",
+      "name_key": "张赛权",
+      "role": "本人",
+      "event": "男单",
+      "team": "通透人生",
       "partner": "",
       "status": "已入库"
     },
@@ -1178,8 +1259,26 @@
       "status": "已入库"
     },
     {
+      "name": "罗庆",
+      "name_key": "罗庆",
+      "role": "本人",
+      "event": "男单",
+      "team": "一轮游",
+      "partner": "",
+      "status": "已入库"
+    },
+    {
       "name": "肖枫琰",
       "name_key": "肖枫琰",
+      "role": "本人",
+      "event": "男单",
+      "team": "",
+      "partner": "",
+      "status": "已入库"
+    },
+    {
+      "name": "范嘉祺",
+      "name_key": "范嘉祺",
       "role": "本人",
       "event": "男单",
       "team": "",
@@ -1327,6 +1426,15 @@
       "role": "本人",
       "event": "男单",
       "team": "高艺林",
+      "partner": "",
+      "status": "已入库"
+    },
+    {
+      "name": "黎吴煊",
+      "name_key": "黎吴煊",
+      "role": "本人",
+      "event": "男单",
+      "team": "哦耶耶桃花谢了有玫瑰",
       "partner": "",
       "status": "已入库"
     },
@@ -2093,6 +2201,24 @@
       "event": "男双",
       "team": "旺旺队",
       "partner": "焦泓巾",
+      "status": "已入库"
+    },
+    {
+      "name": "颜志伟",
+      "name_key": "颜志伟",
+      "role": "本人",
+      "event": "男双",
+      "team": "你说的都队",
+      "partner": "黄伟",
+      "status": "已入库"
+    },
+    {
+      "name": "黄伟",
+      "name_key": "黄伟",
+      "role": "队友",
+      "event": "男双",
+      "team": "你说的都队",
+      "partner": "颜志伟",
       "status": "已入库"
     },
     {
