@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07 23:21",
+  "updated": "2026-12-08 12:28:34",
   "events": [
     "男单",
     "男双",
@@ -702,6 +702,15 @@
       "status": "已入库"
     },
     {
+      "name": "吴昊桐",
+      "name_key": "吴昊桐",
+      "role": "本人",
+      "event": "男单",
+      "team": "",
+      "partner": "",
+      "status": "已入库"
+    },
+    {
       "name": "周子涵",
       "name_key": "周子涵",
       "role": "本人",
@@ -722,6 +731,15 @@
     {
       "name": "夏宇轩",
       "name_key": "夏宇轩",
+      "role": "本人",
+      "event": "男单",
+      "team": "",
+      "partner": "",
+      "status": "已入库"
+    },
+    {
+      "name": "夏方睿",
+      "name_key": "夏方睿",
       "role": "本人",
       "event": "男单",
       "team": "",
@@ -758,6 +776,15 @@
     {
       "name": "张云淇",
       "name_key": "张云淇",
+      "role": "本人",
+      "event": "男单",
+      "team": "",
+      "partner": "",
+      "status": "已入库"
+    },
+    {
+      "name": "张学东",
+      "name_key": "张学东",
       "role": "本人",
       "event": "男单",
       "team": "",
@@ -932,6 +959,15 @@
       "role": "本人",
       "event": "男单",
       "team": "",
+      "partner": "",
+      "status": "已入库"
+    },
+    {
+      "name": "赖超源",
+      "name_key": "赖超源",
+      "role": "本人",
+      "event": "男单",
+      "team": "摸鱼队",
       "partner": "",
       "status": "已入库"
     },
