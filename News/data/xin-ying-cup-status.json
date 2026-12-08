@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08 22:16:37",
+  "updated": "2026-12-08 22:56:25",
   "events": [
     "男单",
     "男双",
@@ -179,6 +179,15 @@
       "status": "已入库"
     },
     {
+      "name": "张曼卓",
+      "name_key": "张曼卓",
+      "role": "本人",
+      "event": "女双",
+      "team": "",
+      "partner": "罗云艳",
+      "status": "已入库"
+    },
+    {
       "name": "张雅欣",
       "name_key": "张雅欣",
       "role": "本人",
@@ -293,6 +302,15 @@
       "event": "女双",
       "team": "你说的都队",
       "partner": "陈慧琳",
+      "status": "已入库"
+    },
+    {
+      "name": "罗云艳",
+      "name_key": "罗云艳",
+      "role": "队友",
+      "event": "女双",
+      "team": "",
+      "partner": "张曼卓",
       "status": "已入库"
     },
     {
@@ -1322,6 +1340,15 @@
       "status": "已入库"
     },
     {
+      "name": "沈佳沐",
+      "name_key": "沈佳沐",
+      "role": "本人",
+      "event": "男单",
+      "team": "",
+      "partner": "",
+      "status": "已入库"
+    },
+    {
       "name": "沈裔钧",
       "name_key": "沈裔钧",
       "role": "本人",
@@ -1835,6 +1862,15 @@
       "status": "已入库"
     },
     {
+      "name": "卜洪基",
+      "name_key": "卜洪基",
+      "role": "队友",
+      "event": "男双",
+      "team": "奶龙战队",
+      "partner": "符沪宁",
+      "status": "已入库"
+    },
+    {
       "name": "卢弘康",
       "name_key": "卢弘康",
       "role": "本人",
@@ -1886,6 +1922,15 @@
       "event": "男双",
       "team": "李奥",
       "partner": "李奥",
+      "status": "已入库"
+    },
+    {
+      "name": "周逸瑒",
+      "name_key": "周逸瑒",
+      "role": "队友",
+      "event": "男双",
+      "team": "逸翔千里",
+      "partner": "金昊翔",
       "status": "已入库"
     },
     {
@@ -2285,6 +2330,15 @@
       "status": "已入库"
     },
     {
+      "name": "符沪宁",
+      "name_key": "符沪宁",
+      "role": "本人",
+      "event": "男双",
+      "team": "奶龙战队",
+      "partner": "卜洪基",
+      "status": "已入库"
+    },
+    {
       "name": "肖俊杰",
       "name_key": "肖俊杰",
       "role": "本人",
@@ -2408,6 +2462,15 @@
       "event": "男双",
       "team": "帅到你是我们不队",
       "partner": "刘得时",
+      "status": "已入库"
+    },
+    {
+      "name": "金昊翔",
+      "name_key": "金昊翔",
+      "role": "本人",
+      "event": "男双",
+      "team": "逸翔千里",
+      "partner": "周逸瑒",
       "status": "已入库"
     },
     {
