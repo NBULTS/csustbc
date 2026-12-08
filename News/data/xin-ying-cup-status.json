@@ -1,11 +1,10 @@
 {
-  "updated": "2026-12-08 19:09:08",
+  "updated": "2026-12-08 19:47:57",
   "events": [
     "男单",
     "男双",
     "女双",
-    "混双",
-    "未指定项目"
+    "混双"
   ],
   "items": [
     {
@@ -186,15 +185,6 @@
       "event": "女双",
       "team": "什么档次和我作队",
       "partner": "刘金君",
-      "status": "已入库"
-    },
-    {
-      "name": "李书钰",
-      "name_key": "李书钰",
-      "role": "本人",
-      "event": "女双",
-      "team": "游一轮队",
-      "partner": "",
       "status": "已入库"
     },
     {
@@ -465,24 +455,6 @@
       "event": "女双",
       "team": "原本没想降维打击队",
       "partner": "黄欣宜",
-      "status": "已入库"
-    },
-    {
-      "name": "张坤",
-      "name_key": "张坤",
-      "role": "本人",
-      "event": "未指定项目",
-      "team": "",
-      "partner": "",
-      "status": "已入库"
-    },
-    {
-      "name": "张子轩",
-      "name_key": "张子轩",
-      "role": "本人",
-      "event": "未指定项目",
-      "team": "",
-      "partner": "",
       "status": "已入库"
     },
     {
@@ -891,15 +863,6 @@
       "status": "已入库"
     },
     {
-      "name": "刘运筹",
-      "name_key": "刘运筹",
-      "role": "本人",
-      "event": "男单",
-      "team": "",
-      "partner": "",
-      "status": "已入库"
-    },
-    {
       "name": "吴昊桐",
       "name_key": "吴昊桐",
       "role": "本人",
@@ -1157,15 +1120,6 @@
       "role": "本人",
       "event": "男单",
       "team": "lin",
-      "partner": "",
-      "status": "已入库"
-    },
-    {
-      "name": "江翰宇",
-      "name_key": "江翰宇",
-      "role": "本人",
-      "event": "男单",
-      "team": "",
       "partner": "",
       "status": "已入库"
     },
@@ -1545,15 +1499,6 @@
       "event": "男双",
       "team": "蛋仔派队",
       "partner": "杨祝杰",
-      "status": "已入库"
-    },
-    {
-      "name": "何浩林",
-      "name_key": "何浩林",
-      "role": "队友",
-      "event": "男双",
-      "team": "AAA爆米花队",
-      "partner": "",
       "status": "已入库"
     },
     {
