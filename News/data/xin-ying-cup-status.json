@@ -252,6 +252,15 @@
       "status": "已入库"
     },
     {
+      "name": "陈宜杭",
+      "name_key": "陈宜杭",
+      "role": "本人",
+      "event": "女双",
+      "team": "不以对",
+      "partner": "颜杉灼",
+      "status": "已入库"
+    },
+    {
       "name": "陈慧琳",
       "name_key": "陈慧琳",
       "role": "本人",
@@ -267,6 +276,15 @@
       "event": "女双",
       "team": "进城办大事队",
       "partner": "邓贺兰",
+      "status": "已入库"
+    },
+    {
+      "name": "颜杉灼",
+      "name_key": "颜杉灼",
+      "role": "队友",
+      "event": "女双",
+      "team": "不以对",
+      "partner": "陈宜杭",
       "status": "已入库"
     },
     {
@@ -375,6 +393,15 @@
       "event": "混双",
       "team": "T1",
       "partner": "李彦霏",
+      "status": "已入库"
+    },
+    {
+      "name": "向子一",
+      "name_key": "向子一",
+      "role": "本人",
+      "event": "混双",
+      "team": "能不能加一队",
+      "partner": "胡锦寰",
       "status": "已入库"
     },
     {
@@ -558,6 +585,15 @@
       "status": "已入库"
     },
     {
+      "name": "胡锦寰",
+      "name_key": "胡锦寰",
+      "role": "队友",
+      "event": "混双",
+      "team": "能不能加一队",
+      "partner": "向子一",
+      "status": "已入库"
+    },
+    {
       "name": "覃彦",
       "name_key": "覃彦",
       "role": "队友",
@@ -666,8 +702,26 @@
       "status": "已入库"
     },
     {
+      "name": "周子涵",
+      "name_key": "周子涵",
+      "role": "本人",
+      "event": "男单",
+      "team": "",
+      "partner": "",
+      "status": "已入库"
+    },
+    {
       "name": "周正宏",
       "name_key": "周正宏",
+      "role": "本人",
+      "event": "男单",
+      "team": "",
+      "partner": "",
+      "status": "已入库"
+    },
+    {
+      "name": "夏宇轩",
+      "name_key": "夏宇轩",
       "role": "本人",
       "event": "男单",
       "team": "",
@@ -866,6 +920,15 @@
     {
       "name": "袁浩翔",
       "name_key": "袁浩翔",
+      "role": "本人",
+      "event": "男单",
+      "team": "",
+      "partner": "",
+      "status": "已入库"
+    },
+    {
+      "name": "谢佳一",
+      "name_key": "谢佳一",
       "role": "本人",
       "event": "男单",
       "team": "",
@@ -1134,6 +1197,15 @@
       "status": "已入库"
     },
     {
+      "name": "何浩林",
+      "name_key": "何浩林",
+      "role": "队友",
+      "event": "男双",
+      "team": "AAA爆米花队",
+      "partner": "",
+      "status": "已入库"
+    },
+    {
       "name": "冯小龙",
       "name_key": "冯小龙",
       "role": "队友",
@@ -1161,6 +1233,15 @@
       "status": "已入库"
     },
     {
+      "name": "向永清",
+      "name_key": "向永清",
+      "role": "本人",
+      "event": "男双",
+      "team": "LEO",
+      "partner": "杨文广",
+      "status": "已入库"
+    },
+    {
       "name": "周岳儒",
       "name_key": "周岳儒",
       "role": "队友",
@@ -1185,6 +1266,15 @@
       "event": "男双",
       "team": "锤子",
       "partner": "周泽坤",
+      "status": "已入库"
+    },
+    {
+      "name": "张乐洋",
+      "name_key": "张乐洋",
+      "role": "本人",
+      "event": "男双",
+      "team": "可以",
+      "partner": "黄梓",
       "status": "已入库"
     },
     {
@@ -1251,6 +1341,15 @@
       "status": "已入库"
     },
     {
+      "name": "曾思齐",
+      "name_key": "曾思齐",
+      "role": "队友",
+      "event": "男双",
+      "team": "今天手感不队",
+      "partner": "赵丰年",
+      "status": "已入库"
+    },
+    {
       "name": "朱喆意",
       "name_key": "朱喆意",
       "role": "队友",
@@ -1311,6 +1410,15 @@
       "event": "男双",
       "team": "",
       "partner": "朱喆意",
+      "status": "已入库"
+    },
+    {
+      "name": "杨文广",
+      "name_key": "杨文广",
+      "role": "队友",
+      "event": "男双",
+      "team": "LEO",
+      "partner": "向永清",
       "status": "已入库"
     },
     {
@@ -1485,6 +1593,15 @@
       "status": "已入库"
     },
     {
+      "name": "赵丰年",
+      "name_key": "赵丰年",
+      "role": "本人",
+      "event": "男双",
+      "team": "今天手感不队",
+      "partner": "曾思齐",
+      "status": "已入库"
+    },
+    {
       "name": "赵加元",
       "name_key": "赵加元",
       "role": "本人",
@@ -1536,6 +1653,15 @@
       "event": "男双",
       "team": "旺旺队",
       "partner": "焦泓巾",
+      "status": "已入库"
+    },
+    {
+      "name": "黄梓",
+      "name_key": "黄梓",
+      "role": "队友",
+      "event": "男双",
+      "team": "可以",
+      "partner": "张乐洋",
       "status": "已入库"
     },
     {
