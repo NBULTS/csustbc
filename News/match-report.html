@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#287ee3">
+    <title>赛场挥拍展风采 以球会友聚活力 · 长理羽协</title>
+    <style>
+        @font-face {
+            font-family: "MyFont";
+            src: url("../zh-cn.woff2") format("woff2"),
+                 url("../zh-cn-subset.ttf") format("truetype");
+            font-weight: normal;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html, body {
+            height: 100%;
+            overflow: hidden;
+            font-family: "MyFont", "Microsoft YaHei", Arial, sans-serif;
+        }
+
+        @keyframes heroFade {
+            from { opacity: 0; transform: scale(1.03) translateZ(0); }
+            to   { opacity: 1; transform: scale(1)    translateZ(0); }
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(48px); opacity: 0; }
+            to   { transform: translateY(0);    opacity: 1; }
+        }
+
+        @keyframes cardIn {
+            from { transform: translateY(22px); opacity: 0; }
+            to   { transform: translateY(0);    opacity: 1; }
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            height: 100dvh;
+        }
+
+        .topbar {
+            position: relative;
+            flex: 0 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 14px 28px;
+            background: linear-gradient(135deg, #1f3a8a 0%, #287ee3 55%, #7a4fe0 100%);
+            animation: heroFade 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        .hero-title {
+            color: #ffffff;
+            font-size: 1.6rem;
+            font-weight: bold;
+            letter-spacing: 0.1em;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .back-btn {
+            flex: 0 0 auto;
+            padding: 8px 18px;
+            font-size: 0.95rem;
+            color: #ffffff;
+            background: rgba(0, 0, 0, 0.28);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            user-select: none;
+            white-space: nowrap;
+            transition: background 0.25s ease, padding-right 0.25s ease;
+        }
+
+        .back-btn:hover {
+            background: rgba(0, 0, 0, 0.55);
+            padding-right: 24px;
+        }
+
+        .panel {
+            flex: 1 1 auto;
+            min-height: 0;
+            background: #287ee3;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 22px 28px;
+            padding-bottom: calc(22px + env(safe-area-inset-bottom));
+            gap: 16px;
+            overflow-y: auto;
+            animation: slideUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+        }
+
+        .report-card {
+            width: 100%;
+            max-width: 900px;
+            flex: 0 0 auto;
+            background: #ffffff;
+            border: 2px solid #d0d7de;
+            border-left: 10px solid #287ee3;
+            padding: 28px 34px;
+            font-family: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB",
+                         "Heiti SC", "WenQuanYi Micro Hei", Arial, sans-serif;
+            animation: cardIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        .report-head {
+            text-align: center;
+            padding-bottom: 18px;
+            margin-bottom: 18px;
+            border-bottom: 2px solid #e8eef7;
+        }
+
+        .report-head h1 {
+            font-size: 1.6rem;
+            line-height: 1.5;
+            color: #1f3a8a;
+            letter-spacing: 0.06em;
+        }
+
+        .report-head .sub {
+            margin-top: 8px;
+            font-size: 0.98rem;
+            color: #667085;
+            line-height: 1.7;
+        }
+
+        .report-card .lead,
+        .report-card .sec p {
+            font-size: 0.98rem;
+            color: #444;
+            line-height: 1.9;
+            text-indent: 2em;
+        }
+
+        .report-card .lead { margin-bottom: 6px; }
+
+        .report-card .sec {
+            margin-top: 18px;
+            padding-top: 16px;
+            border-top: 1px dashed #c8d5e6;
+        }
+
+        .report-card .sec h2 {
+            font-size: 1.08rem;
+            color: #1f3a8a;
+            line-height: 1.6;
+            margin-bottom: 8px;
+        }
+
+        .report-card .sec h3 {
+            font-size: 1rem;
+            color: #287ee3;
+            line-height: 1.7;
+            margin-top: 12px;
+        }
+
+        .report-card .sec h3::before {
+            content: "";
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            margin-right: 8px;
+            background: #287ee3;
+            vertical-align: 2px;
+        }
+
+        .photo-pair,
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .photo-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        figure {
+            margin: 0;
+            background: #f7f9fc;
+            border: 1px solid #d0d7de;
+            padding: 6px;
+        }
+
+        figure img {
+            display: block;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+            background: #eef2f8;
+            cursor: zoom-in;
+        }
+
+        figcaption {
+            margin-top: 6px;
+            font-size: 0.82rem;
+            color: #667085;
+            line-height: 1.6;
+            text-align: center;
+        }
+
+        .report-card .note {
+            margin-top: 18px;
+            padding: 10px 14px;
+            font-size: 0.9rem;
+            color: #d21f1f;
+            background: #fdf0f0;
+            border-left: 4px solid #d21f1f;
+            line-height: 1.8;
+            text-indent: 0;
+        }
+
+        .report-card .closing {
+            margin-top: 18px;
+        }
+
+        .card-foot {
+            margin-top: 20px;
+            padding-top: 12px;
+            border-top: 1px dashed #c8d5e6;
+            font-size: 0.84rem;
+            color: #8794a5;
+            line-height: 1.8;
+            text-align: right;
+        }
+
+        .foot-note {
+            max-width: 900px;
+            color: rgba(255, 255, 255, 0.92);
+            font-size: 0.86rem;
+            line-height: 1.8;
+            text-align: center;
+            padding-bottom: 6px;
+        }
+
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 99;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            background: rgba(0, 0, 0, 0.86);
+            cursor: zoom-out;
+        }
+
+        .lightbox.show { display: flex; }
+
+        .lightbox img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        body { -webkit-tap-highlight-color: transparent; }
+
+        @media (hover: none) {
+            .back-btn:hover { padding-right: 18px; background: rgba(0, 0, 0, 0.28); }
+        }
+
+        @media (max-width: 720px) {
+            .topbar { padding: 12px 16px; }
+            .hero-title { font-size: 1.3rem; }
+            .panel { padding: 16px; padding-bottom: calc(16px + env(safe-area-inset-bottom)); gap: 14px; }
+            .report-card { padding: 22px 20px; }
+        }
+
+        @media (max-width: 480px) {
+            .topbar { padding: 10px 14px; }
+            .hero-title { font-size: 1.15rem; letter-spacing: 0.06em; }
+            .back-btn { padding: 7px 12px; font-size: 0.85rem; }
+            .panel { padding: 12px 14px; padding-bottom: calc(12px + env(safe-area-inset-bottom)); gap: 12px; }
+            .report-card { padding: 18px 16px; border-left-width: 8px; }
+            .report-head h1 { font-size: 1.25rem; }
+            .report-card .lead,
+            .report-card .sec p { font-size: 0.92rem; }
+            .photo-pair, .photo-grid { gap: 8px; }
+            figcaption { font-size: 0.76rem; }
+        }
+
+        @media (max-height: 480px) {
+            .topbar { padding: 8px 16px; }
+            .hero-title { font-size: 1.05rem; }
+            .panel { padding: 12px 20px; gap: 10px; }
+        }
+
+        @media print {
+            html, body { height: auto; overflow: visible; }
+            .container { height: auto; }
+            .topbar, .foot-note { display: none; }
+            .panel { background: #ffffff; padding: 0; overflow: visible; animation: none; }
+            .report-card { border: none; border-left: none; padding: 0; animation: none; max-width: none; }
+            figure { break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="topbar">
+            <div class="hero-title">长理羽协 · 赛事通讯稿</div>
+            <div class="back-btn" onclick="window.location.href='news.html'">返回动态 &rarr;</div>
+        </div>
+
+        <div class="panel">
+            <article class="report-card">
+                <header class="report-head">
+                    <h1>赛场挥拍展风采 以球会友聚活力</h1>
+                    <p class="sub">——12 月 15 日迎新杯羽毛球比赛圆满结束</p>
+                </header>
+
+                <p class="lead">
+                    12 月 13 日，一场精彩纷呈的“迎新杯”羽毛球比赛火热开赛。赛事设单打、女双、混双、男双四个项目，众多选手同场竞技，在攻防转换间展现出娴熟球技与饱满热情。
+                </p>
+                <p class="lead">
+                    经过激烈角逐，在 12 月 15 日，各项目冠亚季军全部产生。
+                </p>
+
+                <section class="sec">
+                    <h2>一、荣誉时刻</h2>
+
+                    <h3>男双</h3>
+                    <p>肖俊杰 / 曹书杰力克对手摘得冠军，詹镕城 / 冯小龙获得亚军，王章鹏 / 周曦收获季军。</p>
+                    <div class="photo-pair">
+                        <figure>
+                            <img src="photos/13.jpg" alt="男双冠军肖俊杰与曹书杰" loading="lazy">
+                            <figcaption>男双冠军 肖俊杰 / 曹书杰</figcaption>
+                        </figure>
+                        <figure>
+                            <img src="photos/14.jpg" alt="男双获奖选手合照" loading="lazy">
+                            <figcaption>男双合照</figcaption>
+                        </figure>
+                    </div>
+
+                    <h3>女双</h3>
+                    <p>林可馨 / 凌雨欣组合摘得桂冠，刘一鸣 / 何静组合获得亚军，李书钰 / 徐杨收获季军。</p>
+                    <div class="photo-pair">
+                        <figure>
+                            <img src="photos/15.jpg" alt="女双冠军林可馨与凌雨欣" loading="lazy">
+                            <figcaption>女双冠军 林可馨 / 凌雨欣</figcaption>
+                        </figure>
+                        <figure>
+                            <img src="photos/09.jpg" alt="女双颁奖合照" loading="lazy">
+                            <figcaption>女双颁奖合照</figcaption>
+                        </figure>
+                    </div>
+
+                    <h3>混双</h3>
+                    <p>胡微婕 / 胡成玮勇夺冠军，严辰恺 / 张景涵获得亚军，乔毅娟 / 张子俊位列第三。</p>
+                    <div class="photo-pair">
+                        <figure>
+                            <img src="photos/10.jpg" alt="混双冠军胡微婕与胡成玮" loading="lazy">
+                            <figcaption>混双冠军 胡微婕 / 胡成玮</figcaption>
+                        </figure>
+                        <figure>
+                            <img src="photos/16.jpg" alt="混双获奖选手合照" loading="lazy">
+                            <figcaption>混双合照</figcaption>
+                        </figure>
+                    </div>
+
+                    <h3>单打</h3>
+                    <p>蔡棋福拔得头筹，邓皓灵获得亚军，陆昊让位列第三。</p>
+                    <div class="photo-pair">
+                        <figure>
+                            <img src="photos/11.jpg" alt="单打冠军蔡棋福" loading="lazy">
+                            <figcaption>单打冠军 蔡棋福</figcaption>
+                        </figure>
+                        <figure>
+                            <img src="photos/12.jpg" alt="单打颁奖合照" loading="lazy">
+                            <figcaption>单打颁奖合照</figcaption>
+                        </figure>
+                    </div>
+                </section>
+
+                <p class="note">备注：由于亚军有突发情况，未能合照，敬请谅解。</p>
+
+                <section class="sec">
+                    <h2>二、赛场瞬间</h2>
+                    <div class="photo-grid">
+                        <figure>
+                            <img src="photos/17.jpg" alt="赛场瞬间一" loading="lazy">
+                            <figcaption>赛场瞬间</figcaption>
+                        </figure>
+                        <figure>
+                            <img src="photos/18.jpg" alt="赛场瞬间二" loading="lazy">
+                            <figcaption>赛场瞬间</figcaption>
+                        </figure>
+                        <figure>
+                            <img src="photos/19.jpg" alt="赛场瞬间三" loading="lazy">
+                            <figcaption>赛场瞬间</figcaption>
+                        </figure>
+                        <figure>
+                            <img src="photos/20.jpg" alt="赛场瞬间四" loading="lazy">
+                            <figcaption>赛场瞬间</figcaption>
+                        </figure>
+                    </div>
+                </section>
+
+                <p class="closing">
+                    本次比赛以球会友，为羽毛球爱好者搭建了切磋交流的平台，让大家在运动中收获快乐、在比拼中增进友谊，充分展现出积极向上、奋勇争先的精神风貌。
+                </p>
+
+                <div class="card-foot">
+                    本文根据协会通讯稿整理 · 长沙理工大学学生羽毛球协会
+                </div>
+            </article>
+
+            <div class="foot-note">长理羽协 · 以球会友，迎新聚力</div>
+        </div>
+    </div>
+
+    <div class="lightbox" id="lightbox">
+        <img id="lightbox-img" src="" alt="">
+    </div>
+
+    <script>
+        (function () {
+            var box = document.getElementById('lightbox');
+            var big = document.getElementById('lightbox-img');
+            var imgs = document.querySelectorAll('.report-card img');
+
+            function close() { box.classList.remove('show'); }
+
+            for (var i = 0; i < imgs.length; i++) {
+                imgs[i].addEventListener('click', function () {
+                    big.src = this.getAttribute('src');
+                    big.alt = this.getAttribute('alt') || '';
+                    box.classList.add('show');
+                });
+            }
+
+            box.addEventListener('click', close);
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape' || e.key === 'Esc') close();
+            });
+        })();
+    </script>
+</body>
+</html>

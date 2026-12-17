@@ -16,9 +16,17 @@
 #
 # 可选字段：note（红色高亮提示）、action（跳转按钮）、photos（图片）。
 
-updated: "2026-12-15"
+updated: "2026-12-17"
 
 items:
+  - date: "2026-12-17"
+    title: "比赛的瞬间"
+    desc: "2026 年“迎新杯”羽毛球赛已圆满结束，赛场挥拍展风采，以球会友聚活力。查看通讯稿与全部精彩照片。"
+    action:
+      text: "查看赛事通讯稿"
+      href: "match-report.html"
+    photos: ["photos/09.jpg", "photos/10.jpg", "photos/11.jpg", "photos/12.jpg", "photos/13.jpg", "photos/14.jpg", "photos/15.jpg", "photos/16.jpg", "photos/17.jpg", "photos/18.jpg", "photos/19.jpg", "photos/20.jpg"]
+
   - date: "2026-12-15"
     title: "“迎新杯”羽毛球比赛已成功举办！"
     desc: "面向学校新生的“迎新杯”羽毛球比赛已经成功举办，羽毛球协会派出裁判队参与比赛的执裁。以下是现场发回的图片。本次比赛吸引了国际学院的外国友人参加。"
